@@ -100,7 +100,9 @@ function gerar() {
   const linhas = lerLinhas();
   const secoes = acharSecoes(linhas);
   const { funcoes, estado, ids, classes } = coletar(linhas);
-  const bytes = fs.statSync(ALVO).size;
+  // tamanho das linhas já normalizadas (LF): no Windows o checkout é CRLF e statSync dava ~12 KB a
+  // mais, então o mapa gerado ali reprovava o --conferir do CI (Linux) -- aconteceu em ef060e5
+  const bytes = Buffer.byteLength(linhas.join('\n'), 'utf8');
 
   const partes = [];
   partes.push('<!-- GERADO POR ferramentas/gerar-mapa.js — NÃO EDITAR À MÃO. Regenere com: npm run mapa -->');
