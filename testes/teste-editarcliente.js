@@ -3296,14 +3296,17 @@ const manutDe = (id, cliente, data) => ({
             await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
             const barra = document.querySelector('.navbar');
             const limite = barra ? barra.getBoundingClientRect().top : window.innerHeight;
+            /* a .topbar é sticky: botão rolado para baixo dela está escondido, não "roubado" (CI Linux, 16/12/2026) */
+            const topoBar = document.querySelector('.topbar');
+            const topo = topoBar ? Math.max(0, topoBar.getBoundingClientRect().bottom) : 0;
             const rfab = document.getElementById('fabNovo').getBoundingClientRect();
             const marca = (el) => el ? el.tagName.toLowerCase()
               + (typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : '') : 'null';
             const out = [];
             [...document.querySelectorAll('#app .os-card button')].forEach((bt, i) => {
               const rc = bt.getBoundingClientRect();
-              /* só pontos inteiramente visiveis E acima da barra inferior -- ver o cabecalho */
-              if (rc.top < 0 || rc.bottom > limite) return;
+              /* só pontos inteiramente visiveis: abaixo da barra de cima E acima da barra inferior */
+              if (rc.top < topo || rc.bottom > limite) return;
               const y = Math.round(rc.top + rc.height / 2);
               const centro = document.elementFromPoint(Math.round(rc.left + rc.width / 2), y);
               const direita = document.elementFromPoint(Math.round(rc.right - 2), y);
