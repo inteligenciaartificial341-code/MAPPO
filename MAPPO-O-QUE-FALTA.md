@@ -223,6 +223,23 @@ nome já cadastrado aparecer como sugestão em vez de ser redigitado à mão.
 provavelmente têm o mesmo furo — é entrega própria, e é a primeira área da varredura
 sistemática pedida pelo proprietário em 12/10/2026.
 
+## Relatório VRF antigo sem hora: dois do mesmo dia viram um só 🟡
+
+Achado pelo revisor-adversarial em 16/12/2026 (entrega `7a8136c`). O id do merge de
+`APPEND_LISTS` (`_idAppend`) é prestador+data+hora+responsável+obs+valor+tipo, e **relatório
+gravado antes de `7a8136c` não tem `hora`** nem entra `obraId`/`pct` no id: dois relatórios do
+mesmo dia, mesmo responsável e obs vazia (o caso comum) são o mesmo item, e **um some no sync**,
+inclusive se forem de obras diferentes. Relatório novo já grava `hora` e não colide mais.
+
+**Decisão aberta:** pôr `obraId` no id resolveria também os antigos de obras diferentes, mas
+muda o id de todo item de `mappo_vrf_checkins` e `mappo_vrf_relatorios` — mudança de sync que
+pede caso próprio e revisão. O que já sumiu antes disso não volta.
+
+**Mesma família, sem conserto:** um técnico, pelo SDK, pode gravar `removida` num relatório —
+a regra de `data/{docId}` deixa qualquer membro escrever `mappo_vrf_relatorios`, e a marca é
+irreversível pela união no merge. É o mesmo gap aceito de `mappo_os` (blob sem validação por campo).
+
+
 ## Não verificado, e isto não é o mesmo que seguro 🟡
 
 Registrado em 12/10/2026 para não virar silêncio que parece cobertura:
