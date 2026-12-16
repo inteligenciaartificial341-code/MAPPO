@@ -422,7 +422,13 @@ Um teste que passa não prova nada por si só — pode estar passando porque nã
 lugar certo. A prova é rodá-lo contra a **versão anterior** do `index.html` e ver que ele
 **falha** lá.
 
-Todos os arquivos que servem o app localmente leem a variável `MAPPO_RAIZ`: é a pasta de
+**Atalho (desde 16/12/2026):** `npm run controle -- testes/teste-x.js [commit]` faz os passos
+abaixo sozinho: extrai o app do commit (padrão: o último, `HEAD`), roda a suíte contra ele e
+sai `0` com "PROVA OK" e o motivo quando ela reprova lá, ou `1` com "SEM PROVA" quando ela
+passa nos dois. Rodar **antes** de commitar a correção, para o `HEAD` ser o código com defeito.
+Confira o motivo impresso: reprovar por erro qualquer não é prova.
+
+O caminho manual continua valendo. Todos os arquivos que servem o app localmente leem a variável `MAPPO_RAIZ`: é a pasta de
 onde o `index.html` é servido. O runner a aponta para o próprio repositório, mas se você
 já a definiu, ela é respeitada.
 

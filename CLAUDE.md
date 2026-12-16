@@ -1,7 +1,7 @@
 # MAPPO — Regras Operacionais
 
 ## Identidade
-App de gestão de equipes em campo da Elite Ar. `index.html` single-file (~630 KB),
+App de gestão de equipes em campo da Elite Ar. `index.html` single-file (~660 KB),
 Firebase (Firestore + Auth por e-mail e senha). Em uso real, com dados de clientes.
 O repositório é **público** — ver "Antes de publicar".
 
@@ -35,7 +35,7 @@ tem um episódio real atrás dele.
 3. **O teste do defeito tem que FALHAR no código anterior.** Se passa nos dois, ele não
    reproduz nada e a hipótese está errada. Aconteceu: escrevi um teste para o "eco da nuvem",
    ele passou no código quebrado, e por pouco não entreguei correção para uma causa
-   inexistente. Rodar com `MAPPO_RAIZ` apontando para a versão anterior é a prova.
+   inexistente. `npm run controle -- testes/teste-x.js` roda a suíte contra a versão anterior e é a prova.
 
 4. **Sintoma que sobrevive a duas correções: a categoria da hipótese está errada, não a
    hipótese.** Depois de duas tentativas, parar de variar o detalhe e trocar de família de
@@ -94,12 +94,12 @@ Todas vêm de defeitos que apagaram trabalho de técnico em campo.
 Escrito em 06/10/2026 depois de medir: três entregas gastaram **~5,4 milhões de tokens** e
 estouraram o limite de uso do proprietário várias vezes, obrigando a esperar horas. A causa
 medida não foi "agente errado chamado" — foi **cada agente ler demais**. O `index.html` tem
-~744 KB (~213 mil tokens): abri-lo inteiro para localizar vinte linhas é o maior desperdício
+~660 KB (~190 mil tokens; eram 806 KB antes de os comentários longos virarem uma linha, em 16/12/2026): abri-lo inteiro para localizar vinte linhas é o maior desperdício
 do projeto.
 
 ### Primeiro: o mapa
 `MAPA-INDEX.md` diz em que linha cada função, estado, `id` e classe CSS do `index.html`
-vive. Custa ~9 mil tokens contra ~213 mil do arquivo — **24× mais barato**.
+vive. Custa ~9 mil tokens contra ~190 mil do arquivo — **20× mais barato**.
 
 - **Ler o mapa antes de abrir o `index.html`.** Mapa → `grep` para confirmar → `sed -n 'X,Yp'`
   só no trecho.
@@ -109,15 +109,28 @@ vive. Custa ~9 mil tokens contra ~213 mil do arquivo — **24× mais barato**.
 - O mapa diz **onde**, nunca **o quê**. Decidir pelo mapa sem abrir a função é pior que deduzir
   a partir do código — é deduzir sem ter lido.
 
-### Quem roda em cada tipo de pedido
+### Quem roda em cada tipo de pedido: nível de risco
 
-| Pedido | O que roda |
-|---|---|
-| Trocar texto, cor, ajuste de 1 linha, pergunta, diagnóstico | **eu, direto** — nenhum agente |
-| Visual, CSS, markup | `implementador` + `revisor-bordas` + minha medição |
-| Lógica, sincronização, fotos, dados | `implementador` + `revisor-bordas` + `revisor-adversarial` + `revisor-verificacao` |
-| `firestore.rules`, login, chaves, link do cliente, dados de cliente | o acima **+** `revisor-seguranca` |
-| "como está a produção?", "publicou?", "quantas suítes?" | `medidor` sozinho |
+Revisado em 16/12/2026 com o proprietário. Antes, toda mudança de lógica chamava quatro
+agentes; agora o que um script prova não paga agente, e a revisão por agente fica onde ela
+já achou defeito real (na lixeira dos relatórios, `7a8136c`, os revisores acharam quatro).
+
+| Nível | Pedido | O que roda |
+|---|---|---|
+| 0 | Texto, cor, CSS, markup, navegação, pergunta, diagnóstico | **eu, direto**: `npm test` + foto da tela. Nenhum agente |
+| 1 | Lógica sobre dado local que não sincroniza nem apaga | **eu, direto**: teste novo + `npm run controle` + `npm test`. Nenhum agente |
+| 2 | Sincronização/merge, apagar ou migrar dado, fotos, GPS/localização | o nível 1 **+** `revisor-adversarial` e `revisor-bordas`, em paralelo, só sobre o diff |
+| 3 | `firestore.rules`, login, chaves, link do cliente, dados de cliente | o nível 2 **+** `revisor-seguranca` |
+| — | "como está a produção?", "publicou?", "quantas suítes?" | `medidor` sozinho |
+
+- **`revisor-verificacao` virou comando:** o trabalho dele era provar que o teste pega o defeito;
+  `npm run controle -- testes/teste-x.js` faz isso rodando a suíte contra o último commit e
+  exigindo que ela reprove lá. Ele só volta se o controle não couber (ex.: defeito de regra,
+  que já tem o roteiro próprio em `testes/README.md`).
+- **`implementador` só em tarefa que não cabe numa sessão.** Mudança localizada eu faço
+  direto: passar contexto a um agente custa mais que a própria edição.
+- **Na dúvida entre dois níveis, o mais alto.** Mudança que começa nível 1 e acaba tocando
+  sincronização sobe para o 2 antes do commit.
 
 **Uma área por pedido.** Envolver uma segunda só se for indispensável, e avisando o
 proprietário antes.
@@ -151,11 +164,12 @@ pequenos numa cerimônia só pagam uma vez.
 ## Fluxo com agentes (obrigatório)
 Pedido pelo proprietário em 26/09/2026, depois de a revisão adversarial achar 19 defeitos
 que eu não tinha visto sozinha — inclusive um que deixava a suíte parar de reprovar em
-silêncio. A ordem é sempre esta:
+silêncio. **Vale para os níveis 2 e 3 da tabela de risco acima**; nos níveis 0 e 1 a rede é o
+teste, o `npm run controle` e a minha verificação. Nos níveis 2 e 3 a ordem é esta:
 
-1. **O agente implementa** a partir do spec, que é a única fonte de verdade dele.
-2. **As camadas de revisão leem o resultado** — adversarial, caça-borda e lacuna-de-verificação,
-   em paralelo, sem contexto prévio. É a assimetria de informação que faz elas acharem.
+1. **Eu (ou o agente, em tarefa grande) implemento** a partir do spec.
+2. **As camadas de revisão leem o resultado** — as do nível, em paralelo, sem contexto prévio.
+   É a assimetria de informação que faz elas acharem.
 3. **Eu releio e verifico por mim mesma**: rodando os comandos, abrindo os arquivos, conferindo
    o número. Relatório de agente é modelo falando — é ponto de partida da verificação, nunca
    a verificação.
@@ -344,6 +358,10 @@ telefone, só a silhueta do telefone."*
 Enquanto a varredura não acontece, **o que for escrito de novo já nasce sob a regra**.
 
 ## Padrões
+- **Comentário é uma linha com o porquê.** A história de uma correção (quem achou, o que foi
+  medido, qual commit) vai no `MAPPO-O-QUE-TEM.md` e no commit, não no código: em 16/12/2026
+  os comentários eram 35% do arquivo, baixados por todo celular e lidos por todo agente. Hoje
+  é disciplina; o `enxugar-comentarios.js` do kit de apps mede e enxuga.
 - `async/await`. Sem `.then()` solto.
 - Erros logados com `e.code` e `e.message`.
 - Diff ao final de cada alteração.

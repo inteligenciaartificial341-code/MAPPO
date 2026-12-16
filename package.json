@@ -11,7 +11,8 @@
     "regras:publicar": "node ferramentas/publicar-regras.js",
     "emulador:baixar": "firebase setup:emulators:firestore",
     "mapa": "node ferramentas/gerar-mapa.js",
-    "mapa:conferir": "node ferramentas/gerar-mapa.js --conferir"
+    "mapa:conferir": "node ferramentas/gerar-mapa.js --conferir",
+    "controle": "node ferramentas/controle-positivo.js"
   },
   "engines": {
     "node": ">=18"
