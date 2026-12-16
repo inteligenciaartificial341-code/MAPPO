@@ -1771,7 +1771,6 @@ const FOTO_OS_PREFIXO='mappo_foto__';
 function _fotoOSDoc(osId,campo){
   return FOTO_OS_PREFIXO+String(osId).replace(/[^A-Za-z0-9_-]/g,'_')+'__'+String(campo).replace(/[^A-Za-z0-9_-]/g,'_');
 }
-function _ehDocFotoOS(id){return typeof id==='string'&&id.startsWith(FOTO_OS_PREFIXO);}
 
 /* Percorre TODOS os campos de foto de uma OS com um nome estável por campo.
    Equipamento é por índice (a lista tem tamanho fixo, vem de qtdSplits); item de checklist é
@@ -11466,7 +11465,9 @@ const _pubUltimo={};            // token → último conteúdo publicado (evita 
 
 function _pubToken(){
   const c='abcdefghijkmnpqrstuvwxyz23456789';
-  let t='';for(let i=0;i<10;i++)t+=c[Math.floor(Math.random()*c.length)];
+  // crypto e não Math.random (previsível) -- mesmo gerador de _gerarCodigoConvite; 256%32=0, sem viés
+  const bytes=crypto.getRandomValues(new Uint8Array(10));
+  let t='';for(let i=0;i<10;i++)t+=c[bytes[i]%c.length];
   return t;
 }
 function pubURL(token){return location.origin+location.pathname+'#/ac/'+WORKSPACE+'/'+token;}

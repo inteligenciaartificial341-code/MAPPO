@@ -98,6 +98,17 @@ function montarFake(){
   });
   assert(!/Link expirado/.test(t6),'link antigo sem expiraEm segue abrindo');
 
+  /* Math.random e previsivel (auditoria 2026-12-15): o token do link precisa vir de
+     crypto.getRandomValues, igual ao codigo de convite. Travado o Math.random, dois
+     tokens seguidos so saem diferentes se o gerador seguro estiver em uso. */
+  console.log('\n=== CHECK 7: token do link nao depende de Math.random ===');
+  const t7=await pg.evaluate(()=>{
+    const orig=Math.random;Math.random=()=>0.5;
+    try{return [_pubToken(),_pubToken()];}finally{Math.random=orig;}
+  });
+  assert(t7[0]!==t7[1],'com Math.random travado, dois tokens saem diferentes');
+  assert(t7.every(t=>/^[a-km-np-z2-9]{10}$/.test(t)),'formato do token mantido (10 caracteres do mesmo alfabeto)');
+
   console.log('\n=== erros de pagina ==='); console.log(erros.length?erros:'(nenhum)');
   assert(erros.length===0,'nenhum erro de pagina');
   await b.close(); srv.close();
