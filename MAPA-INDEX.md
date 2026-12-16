@@ -2,7 +2,7 @@
 
 # Mapa do `index.html`
 
-`index.html` tem **12.630 linhas** e **794 KB** — ler o arquivo inteiro custa ~232 mil tokens. Este mapa custa uma fração disso e diz **onde** cada coisa está.
+`index.html` tem **10.597 linhas** e **647 KB** — ler o arquivo inteiro custa ~189 mil tokens. Este mapa custa uma fração disso e diz **onde** cada coisa está.
 
 **Como usar:** ache o nome aqui, pegue a linha, e abra só o trecho (`sed -n '1200,1260p' index.html`). Nunca leia o arquivo inteiro para localizar algo.
 
@@ -14,350 +14,375 @@
 | Estado de topo (`const`/`let`) | 175 |
 | Elementos com `id` | 163 |
 | Classes CSS | 341 |
-| Seções do arquivo | 23 |
+| Seções do arquivo | 31 |
 
 ## Seções, na ordem do arquivo
 
-`LOGIN / SPLASH` 67 · `SPLASH DE ENTRADA + LOGO OFICIAL` 69 · `APP SHELL` 96 · `COMPONENTES` 155
-`ÍCONES SVG (Feather-style, contorno)` 309 · `BARRA DE NAVEGAÇÃO — DESKTOP (rail vertical à esquerda)` 314
-`DESKTOP LIMPO: esconde a rail lateral, sidebar única` 334 · `BARRA DE NAVEGAÇÃO — MOBILE (inferior fixa)` 367
-`MODO MOBILE FORÇADO (toggle no desktop)` 390 · `BOAS-VINDAS + DASHBOARD CENTRAL` 433
-`VRF — painel do gestor` 538 · `VRF — checklist do prestador` 605
-`TUTORIAL GUIADO (coach-marks/spotlight) — Story 17` 943 · `VRF — estrutura de dados de obra` 4997
-`HOME DO TÉCNICO — boas-vindas ou resumo do que tem em andamento` 5542 · `DASHBOARD` 6268 · `ORDENS` 6409
-`CLIENTES` 6464 · `MANUTENÇÕES` 6553 · `MAPA` 6584 · `SPLITS` 6652 · `VRF (placeholder pra integração)` 6680
-`CONFIG` 7959
+`LOGIN / SPLASH` 59 · `SPLASH DE ENTRADA + LOGO OFICIAL` 61 · `APP SHELL` 88 · `COMPONENTES` 144
+`ÍCONES SVG (Feather-style, contorno)` 294 · `BARRA DE NAVEGAÇÃO — DESKTOP (rail vertical à esquerda)` 299
+`DESKTOP LIMPO: esconde a rail lateral, sidebar única` 319 · `BARRA DE NAVEGAÇÃO — MOBILE (inferior fixa)` 352
+`MODO MOBILE FORÇADO (toggle no desktop)` 375 · `BOAS-VINDAS + DASHBOARD CENTRAL` 417
+`VRF — painel do gestor` 522 · `VRF — checklist do prestador` 589
+`TUTORIAL GUIADO (coach-marks/spotlight) — Story 17` 884 · `MAPPO — Sincronização em nuvem (Firebase)` 1151
+`VRF — estrutura de dados de obra` 4080
+`HOME DO TÉCNICO — boas-vindas ou resumo do que tem em andamento` 4498 · `RENDER DE VIEWS` 5034
+`DASHBOARD` 5119 · `ORDENS` 5255 · `CLIENTES` 5310 · `MANUTENÇÕES` 5381 · `MAPA` 5412 · `SPLITS` 5472
+`VRF (placeholder pra integração)` 5496 · `CONFIG` 6715 · `GESTÃO DE TÉCNICOS (Configurações)` 7148
+`MODAIS` 7563 · `MAPA (Leaflet)` 8565 · `APP DO TÉCNICO (dentro do mesmo arquivo)` 8741
+`TAREFAS ADICIONAIS (personalizadas)` 9058 · `NOTIFICAÇÕES DE MANUTENÇÃO` 9675
 
 ## Funções, agrupadas pela seção onde vivem
 
-**TUTORIAL GUIADO (coach-marks/spotlight) — Story 17**
+**MAPPO — Sincronização em nuvem (Firebase)**
 
-`ramoTemVRF` 1266 · `_idbAbrir` 1342 · `_idbTx` 1357 · `idbGravarFoto` 1371 · `idbLerFoto` 1374
-`idbApagarFoto` 1377 · `idbTodasAsChaves` 1380 · `espacoDoAparelho` 1385 · `_ehReferenciaDeFoto` 1417
-`_cachePor` 1427 · `_opsEmVooTotal` 1453 · `_opEmVooNome` 1454 · `_abrirOp` 1455 · `_fecharOp` 1456
-`_emVoo` 1463 · `guardarFotoNoAparelho` 1482 · `fotoBytes` 1494 · `imgFoto` 1524 · `_pintarUma` 1535
-`pintarFotos` 1570 · `ligarPintorDeFotos` 1575 · `_bytesDe` 1594 · `_nomeAmigavel` 1634 · `_nomeDoAndar` 1639
-`_semNuvem` 1652 · `_vigiarConexao` 1662 · `_atualizarAlertaSync` 1669 · `_docDoAndar` 1763
-`_ehDocDeFotos` 1764 · `_fotoOSDoc` 1778 · `_camposFotoOS` 1786 · `_separarFotosOS` 1799
-`_resolverFotosOS` 1826 · `_valorFotoDe` 1876 · `_preservarFotosNoMerge` 1895 · `_reancorarConversoesOS` 1949
-`migrarFotosParaOArmazem` 1968 · `migrarFotosObraETarefaParaOArmazem` 2018 · `_fotosJaEnviadas` 2072
-`_esquecerEnvio` 2078 · `_marcarFotoEnviada` 2087 · `_idFotoPorConteudo` 2112 · `_idFotoObra` 2121
-`_ehDocFotoObra` 2122 · `_ehFotoDeVerdade` 2125 · `_separarFotosAndar` 2128 · `_resolverFotosAndar` 2153
-`_apagarAndarNaNuvem` 2222 · `_migracaoFotosPendente` 2250 · `_marcarMigracaoFotos` 2253
-`_idFotoTarefa` 2276 · `_ehDocFotoTarefa` 2277 · `_chaveFotoTarefa` 2281 · `_readicionarFotoTarefa` 2300
-`_separarFotosTarefa` 2317 · `_resolverFotosTarefa` 2347 · `_preservarFotosTarefaNoMerge` 2414
-`_mesclarAndar` 2476 · `_saveTouch` 2502 · `_pendDe` 2512 · `_temPend` 2513 · `_arr` 2515 · `_obj` 2516
-`_porId` 2517 · `_setLocalQuiet` 2520 · `_anotarPendentes` 2539 · `_detectarMudancasNaoVistas` 2572
-`_marcarAlteracaoLocal` 2583 · `_ehErroDeCota` 2595 · `_fecharAvisoMemoria` 2608 · `_avisarMemoriaCheia` 2609
-`_testInterceptor` 2680 · `_startPolling` 2696 · `fbInit` 2723 · `_resolverWorkspace` 2774
-`_cacheWorkspace` 2815 · `_lerCacheWorkspace` 2818 · `_aplicarSessaoResolvida` 2826 · `_mostrarBoxLogin` 2871
-`mostrarLogin` 2876 · `mostrarCadastroEmpresa` 2877 · `mostrarPrestadorBox` 2878
-`mostrarRecuperarSenha` 2881 · `enviarRecuperacaoSenha` 2901 · `_mostrarSemAcesso` 2941
-`_mostrarUidManual` 2952 · `_mostrarPendente` 2957 · `_tentarNovamenteAcesso` 2964 · `_sairSemAcesso` 2973
-`_slugify` 2978 · `_gerarSufixoWs` 2988 · `_ramoCustomInvalido` 3009 · `_mensagemErroAuth` 3019
-`cadastrarEmpresa` 3030 · `prestadorEntrar` 3124 · `_consumirConviteTecnico` 3171 · `fbPush` 3236
-`_gravarMesclado` 3248 · `_nomeDoUid` 3308 · `_guardarPosicaoDeUid` 3335 · `_semVazios` 3341
-`_meuCorpoPosicao` 3348 · `_supremaciaPorUid` 3373 · `_remontarPosicoes` 3391
-`_agendarEnvioDaMinhaPosicao` 3440 · `_aplicarPosicaoDeUid` 3453 · `_limparEstadoDePosicao` 3462
-`_registrarFalhaPosicao` 3477 · `_pushMinhaPosicao` 3504 · `_pullPosicoes` 3583
-`_retentarLeituraPosicoes` 3604 · `_pushFotosPorAndar` 3614 · `_confirmarEnvioAndar` 3728
-`_pushOSSemFotos` 3742 · `_pushTarefasSemFotos` 3815 · `_doPush` 3910 · `_doPushAgora` 3917 · `_idAppend` 3999
-`_mergeLista` 4002 · `_mergeItens` 4018 · `_mergeLeafs` 4042 · `_confirmarEnvio` 4061 · `_mergeMapa` 4093
-`_reancorarExecOS` 4111 · `_execucaoAberta` 4120 · `_aplicarNaMemoria` 4123 · `_ehChaveDeSync` 4167
-`_aplicarShardFotos` 4173 · `_aplicarLegadoFotos` 4205 · `_limparPubVazados` 4230 · `_naFilaSync` 4254
-`_aplicarOSComFotos` 4266 · `_aplicarListaOS` 4276 · `_aplicarTarefasComFotos` 4298 · `fbApply` 4320
-`fbOnRemoteChange` 4406 · `fbStartListeners` 4476 · `_vigiarMembership` 4535 · `_remoteMs` 4550
-`fbStopListeners` 4556 · `fbPullAll` 4559 · `fbSeedFromLocal` 4578 · `initSync` 4613 · `_semAutenticacao` 4642
-`_voltarAoLogin` 4675 · `fbBoot` 4685 · `fbLog` 4698 · `renderDiagTamanhos` 4709 · `renderDiagAparelho` 4792
-`renderDebugLogs` 4836 · `syncManual` 4849 · `saveTecnicos` 4913 · `nomesTecnicos` 4914 · `getTecnico` 4915
-`avatarDoTecnico` 4927 · `setMeuAvatar` 4928 · `svgIco` 4986
+`ramoTemVRF` 1169 · `_idbAbrir` 1195 · `_idbTx` 1210 · `idbGravarFoto` 1223 · `idbLerFoto` 1226
+`idbApagarFoto` 1229 · `idbTodasAsChaves` 1232 · `espacoDoAparelho` 1236 · `_ehReferenciaDeFoto` 1253
+`_cachePor` 1262 · `_opsEmVooTotal` 1270 · `_opEmVooNome` 1271 · `_abrirOp` 1272 · `_fecharOp` 1273
+`_emVoo` 1278 · `guardarFotoNoAparelho` 1294 · `fotoBytes` 1305 · `imgFoto` 1329 · `_pintarUma` 1337
+`pintarFotos` 1368 · `ligarPintorDeFotos` 1373 · `_bytesDe` 1392 · `_nomeAmigavel` 1420 · `_nomeDoAndar` 1425
+`_semNuvem` 1436 · `_vigiarConexao` 1444 · `_atualizarAlertaSync` 1450 · `_docDoAndar` 1514
+`_ehDocDeFotos` 1515 · `_fotoOSDoc` 1519 · `_camposFotoOS` 1524 · `_separarFotosOS` 1536
+`_resolverFotosOS` 1559 · `_valorFotoDe` 1598 · `_preservarFotosNoMerge` 1609 · `_reancorarConversoesOS` 1639
+`migrarFotosParaOArmazem` 1658 · `migrarFotosObraETarefaParaOArmazem` 1697 · `_fotosJaEnviadas` 1745
+`_esquecerEnvio` 1749 · `_marcarFotoEnviada` 1758 · `_idFotoPorConteudo` 1771 · `_idFotoObra` 1780
+`_ehDocFotoObra` 1781 · `_ehFotoDeVerdade` 1784 · `_separarFotosAndar` 1786 · `_resolverFotosAndar` 1805
+`_apagarAndarNaNuvem` 1857 · `_migracaoFotosPendente` 1882 · `_marcarMigracaoFotos` 1885
+`_idFotoTarefa` 1892 · `_ehDocFotoTarefa` 1893 · `_chaveFotoTarefa` 1897 · `_readicionarFotoTarefa` 1903
+`_separarFotosTarefa` 1919 · `_resolverFotosTarefa` 1941 · `_preservarFotosTarefaNoMerge` 1988
+`_mesclarAndar` 2034 · `_saveTouch` 2058 · `_pendDe` 2067 · `_temPend` 2068 · `_arr` 2070 · `_obj` 2071
+`_porId` 2072 · `_setLocalQuiet` 2075 · `_anotarPendentes` 2091 · `_detectarMudancasNaoVistas` 2121
+`_marcarAlteracaoLocal` 2132 · `_ehErroDeCota` 2142 · `_fecharAvisoMemoria` 2152 · `_avisarMemoriaCheia` 2153
+`_testInterceptor` 2213 · `_startPolling` 2228 · `fbInit` 2248 · `_resolverWorkspace` 2286
+`_cacheWorkspace` 2322 · `_lerCacheWorkspace` 2325 · `_aplicarSessaoResolvida` 2330 · `_mostrarBoxLogin` 2361
+`mostrarLogin` 2366 · `mostrarCadastroEmpresa` 2367 · `mostrarPrestadorBox` 2368
+`mostrarRecuperarSenha` 2370 · `enviarRecuperacaoSenha` 2387 · `_mostrarSemAcesso` 2426
+`_mostrarUidManual` 2435 · `_mostrarPendente` 2439 · `_tentarNovamenteAcesso` 2446 · `_sairSemAcesso` 2455
+`_slugify` 2460 · `_gerarSufixoWs` 2465 · `_ramoCustomInvalido` 2476 · `_mensagemErroAuth` 2486
+`cadastrarEmpresa` 2496 · `prestadorEntrar` 2563 · `_consumirConviteTecnico` 2602 · `fbPush` 2661
+`_gravarMesclado` 2670 · `_nomeDoUid` 2696 · `_guardarPosicaoDeUid` 2717 · `_semVazios` 2723
+`_meuCorpoPosicao` 2730 · `_supremaciaPorUid` 2740 · `_remontarPosicoes` 2756
+`_agendarEnvioDaMinhaPosicao` 2788 · `_aplicarPosicaoDeUid` 2801 · `_limparEstadoDePosicao` 2807
+`_registrarFalhaPosicao` 2820 · `_pushMinhaPosicao` 2842 · `_pullPosicoes` 2906
+`_retentarLeituraPosicoes` 2925 · `_pushFotosPorAndar` 2933 · `_confirmarEnvioAndar` 3033
+`_pushOSSemFotos` 3046 · `_pushTarefasSemFotos` 3113 · `_doPush` 3192 · `_doPushAgora` 3196 · `_idAppend` 3264
+`_mergeLista` 3267 · `_mergeItens` 3279 · `_mergeLeafs` 3302 · `_confirmarEnvio` 3319 · `_mergeMapa` 3350
+`_reancorarExecOS` 3364 · `_execucaoAberta` 3372 · `_aplicarNaMemoria` 3375 · `_ehChaveDeSync` 3405
+`_aplicarShardFotos` 3410 · `_aplicarLegadoFotos` 3437 · `_limparPubVazados` 3461 · `_naFilaSync` 3475
+`_aplicarOSComFotos` 3484 · `_aplicarListaOS` 3493 · `_aplicarTarefasComFotos` 3513 · `fbApply` 3535
+`fbOnRemoteChange` 3613 · `fbStartListeners` 3663 · `_vigiarMembership` 3710 · `_remoteMs` 3725
+`fbStopListeners` 3731 · `fbPullAll` 3734 · `fbSeedFromLocal` 3751 · `initSync` 3779 · `_semAutenticacao` 3794
+`_voltarAoLogin` 3826 · `fbBoot` 3836 · `fbLog` 3846 · `renderDiagTamanhos` 3854 · `renderDiagAparelho` 3910
+`renderDebugLogs` 3949 · `syncManual` 3962 · `saveTecnicos` 4014 · `nomesTecnicos` 4015 · `getTecnico` 4016
+`avatarDoTecnico` 4021 · `setMeuAvatar` 4022 · `svgIco` 4069
 
 **VRF — estrutura de dados de obra**
 
-`saveVrfFasesConfig` 5021 · `_garantirVrfFasesConfig` 5022 · `vrfFasesAtuais` 5028
-`vrfTotalEtapasAtuais` 5031 · `vrfObraAtual` 5050 · `vrfResolverObraAtual` 5056 · `_vrfPertenceObra` 5073
-`_vrfPertenceObraAtual` 5074 · `_novoIdAndar` 5077 · `_novoIdObra` 5078 · `vrfObrasDoTecnico` 5099
-`vrfObrasPermitidas` 5105 · `vrfTemAtividadeObras` 5112 · `vrfProgGeralObras` 5115
-`_vrfResumoDashObras` 5120 · `registrarHistoricoLocalizacao` 5139 · `saveTarefas` 5154 · `saveLive` 5156
-`saveVrfFotosMeta` 5158 · `vrfFotoPrestador` 5159 · `vrfMissaoAndar` 5175 · `vrfMissaoTotal` 5176
-`vrfMissaoInclui` 5177 · `saveVrfObra` 5179 · `saveVrfProgresso` 5180 · `saveVrfFotos` 5181
-`saveVrfNotas` 5182 · `vrfProgAndar` 5185 · `vrfProgObra` 5194 · `vrfProgGeral` 5204 · `vrfProgFase` 5205
-`vrfCorProg` 5211 · `saveChecklistConfig` 5272 · `_fallbackChecklistRamo` 5282 · `ehManutencao` 5288
-`checklistDoTipo` 5289 · `corrigirChecklistSeVazio` 5297 · `savePrecoConfig` 5346 · `_fallbackPrecoRamo` 5353
-`_garantirPrecoConfig` 5360 · `_precoCfgExibicao` 5364 · `_normTipo` 5367 · `valorDoTipo` 5372
-`_moduloDefaultParaRamo` 5390 · `saveModuloConfig` 5395 · `_fallbackModuloRamo` 5398
-`_garantirModuloConfig` 5404 · `moduloSplitAtual` 5411 · `_aplicarModuloVocabulario` 5418 · `saveOS` 5448
-`saveClientes` 5449 · `saveManut` 5450 · `saveSettings` 5451 · `saveSession` 5452 · `saveFinanceiroNotas` 5453
-`fazerLogin` 5459 · `entrarApp` 5474
+`saveVrfFasesConfig` 4097 · `_garantirVrfFasesConfig` 4098 · `vrfFasesAtuais` 4102
+`vrfTotalEtapasAtuais` 4104 · `vrfObraAtual` 4116 · `vrfResolverObraAtual` 4118 · `_vrfPertenceObra` 4130
+`_vrfPertenceObraAtual` 4131 · `_novoIdAndar` 4133 · `_novoIdObra` 4134 · `vrfObrasDoTecnico` 4146
+`vrfObrasPermitidas` 4151 · `vrfTemAtividadeObras` 4156 · `vrfProgGeralObras` 4159
+`_vrfResumoDashObras` 4164 · `registrarHistoricoLocalizacao` 4180 · `saveTarefas` 4193 · `saveLive` 4195
+`saveVrfFotosMeta` 4197 · `vrfFotoPrestador` 4198 · `vrfMissaoAndar` 4214 · `vrfMissaoTotal` 4215
+`vrfMissaoInclui` 4216 · `saveVrfObra` 4218 · `saveVrfProgresso` 4219 · `saveVrfFotos` 4220
+`saveVrfNotas` 4221 · `vrfProgAndar` 4224 · `vrfProgObra` 4231 · `vrfProgGeral` 4237 · `vrfProgFase` 4238
+`vrfCorProg` 4244 · `saveChecklistConfig` 4296 · `_fallbackChecklistRamo` 4299 · `ehManutencao` 4305
+`checklistDoTipo` 4306 · `corrigirChecklistSeVazio` 4313 · `savePrecoConfig` 4347 · `_fallbackPrecoRamo` 4350
+`_garantirPrecoConfig` 4355 · `_precoCfgExibicao` 4359 · `_normTipo` 4362 · `valorDoTipo` 4364
+`_moduloDefaultParaRamo` 4371 · `saveModuloConfig` 4376 · `_fallbackModuloRamo` 4378
+`_garantirModuloConfig` 4382 · `moduloSplitAtual` 4386 · `_aplicarModuloVocabulario` 4390 · `saveOS` 4420
+`saveClientes` 4421 · `saveManut` 4422 · `saveSettings` 4423 · `saveSession` 4424 · `saveFinanceiroNotas` 4425
+`fazerLogin` 4428 · `entrarApp` 4443
 
 **HOME DO TÉCNICO — boas-vindas ou resumo do que tem em andamento**
 
-`renderTecnicoHome` 5543 · `injetarIcones` 5640 · `getNavItems` 5652 · `montarNavbar` 5693
-`montarFloatMenu` 5708 · `floatMenuNav` 5719 · `toggleFloatMenu` 5725 · `_encerrarPorAcessoRemovido` 5739
-`logout` 5759 · `compartilharApp` 5782 · `abrirAvaliarApp` 5836 · `_renderAvalNotas` 5856
-`_setAvalNota` 5861 · `enviarFeedbackApp` 5866 · `nav` 5910 · `ajustarNavbarContexto` 5937
-`openSidebar` 5946 · `closeSidebar` 5947 · `setView` 5950 · `toast` 5970 · `fmtDate` 5980 · `fmtMoeda` 5981
-`_parseMoeda` 5987 · `escapeHtml` 6012 · `escJsAttr` 6022 · `_ehHostDeMapa` 6032 · `_podarFimDaUrl` 6054
-`urlDeMapaNoTexto` 6067 · `abrirMapaDaOS` 6088 · `_btnMapaOS` 6115 · `hoje` 6119 · `openLightbox` 6123
-`toggleChkFoto` 6135 · `closeLightbox` 6141 · `updateDate` 6142 · `statusReal` 6143 · `etapaAtual` 6144
-`aplicarMenuTecnico` 6158 · `_renderViewConteudo` 6171 · `renderView` 6249 · `atualizarBadges` 6254
+`renderTecnicoHome` 4499 · `injetarIcones` 4594 · `getNavItems` 4606 · `montarNavbar` 4644
+`montarFloatMenu` 4659 · `floatMenuNav` 4670 · `toggleFloatMenu` 4676 · `_encerrarPorAcessoRemovido` 4689
+`logout` 4709 · `compartilharApp` 4727 · `abrirAvaliarApp` 4772 · `_renderAvalNotas` 4792
+`_setAvalNota` 4797 · `enviarFeedbackApp` 4802 · `nav` 4846 · `ajustarNavbarContexto` 4869
+`openSidebar` 4878 · `closeSidebar` 4879 · `setView` 4882 · `toast` 4895 · `fmtDate` 4905 · `fmtMoeda` 4906
+`_parseMoeda` 4908 · `escapeHtml` 4929 · `escJsAttr` 4933 · `_ehHostDeMapa` 4937 · `_podarFimDaUrl` 4949
+`urlDeMapaNoTexto` 4961 · `abrirMapaDaOS` 4977 · `_btnMapaOS` 4997 · `hoje` 5001 · `openLightbox` 5003
+`toggleChkFoto` 5015 · `closeLightbox` 5021 · `updateDate` 5022 · `statusReal` 5023 · `etapaAtual` 5024
+
+**RENDER DE VIEWS**
+
+`aplicarMenuTecnico` 5036 · `_renderViewConteudo` 5047 · `renderView` 5100 · `atualizarBadges` 5105
 
 **DASHBOARD**
 
-`vrfTemAtividade` 6271 · `_vrfResumoDash` 6277 · `renderBemVindoGestor` 6280 · `cardVRFdash` 6310
-`renderDashboard` 6331 · `renderEquipeMini` 6384 · `renderManutMini` 6396
+`vrfTemAtividade` 5121 · `_vrfResumoDash` 5125 · `renderBemVindoGestor` 5128 · `cardVRFdash` 5158
+`renderDashboard` 5177 · `renderEquipeMini` 5230 · `renderManutMini` 5242
 
 **ORDENS**
 
-`renderOrdens` 6410 · `setFilter` 6422 · `renderOSGrid` 6424 · `osCardHTML` 6437
+`renderOrdens` 5256 · `setFilter` 5268 · `renderOSGrid` 5270 · `osCardHTML` 5283
 
 **CLIENTES**
 
-`renderClientes` 6465
+`renderClientes` 5311
 
 **MANUTENÇÕES**
 
-`renderManutencoes` 6554 · `manutCardHTML` 6566
+`renderManutencoes` 5382 · `manutCardHTML` 5394
 
 **MAPA**
 
-`renderMapa` 6585 · `renderHistoricoLocalizacao` 6621 · `_histLocToggle` 6650
+`renderMapa` 5413 · `renderHistoricoLocalizacao` 5444 · `_histLocToggle` 5470
 
 **SPLITS**
 
-`renderSplits` 6653
+`renderSplits` 5473
 
 **VRF (placeholder pra integração)**
 
-`renderVRF` 6681 · `vrfCheckinHoje` 6688 · `vrfCardCheckin` 6692 · `vrfFazerCheckin` 6712
-`vrfSalvarCheckin` 6731 · `renderVRFtecnico` 6748 · `vrfMissaoProgresso` 6808 · `vrfSetTab` 6817
-`vrfRenderMissaoPainel` 6826 · `vrfRenderAndarPainel` 6871 · `vrfToggleTec` 6924 · `vrfAtualizarTabs` 6936
-`vrfAbrirCamera` 6950 · `_assinaturaComprimida` 6961 · `vrfComprimirImagem` 6989 · `vrfSetupCamera` 7050
-`vrfAbrirNota` 7092 · `vrfSalvarNota` 7104 · `vrfVerFoto` 7115 · `vrfExcluirFoto` 7128
-`vrfRelatoriosAtivos` 7140 · `vrfRemoverRelatorio` 7141 · `vrfEnviarRelatorio` 7158 · `renderVRFgestor` 7170
-`renderVRFobras` 7256 · `renderVRFsemAcesso` 7284 · `vrfNovaObraModal` 7288 · `vrfCriarObra` 7300
-`vrfSelecionarObra` 7323 · `renderVRFandares` 7335 · `renderVRFrelatorios` 7369 · `renderVRFmapa` 7388
-`initVRFmapa` 7411 · `vrfCentralizarMapa` 7439 · `renderVRFfotos` 7444 · `vrfVerFotoDetalhe` 7481
-`vrfMissaoResumo` 7503 · `vrfConfigObra` 7522 · `vrfAddAndar` 7544 · `vrfRemoverAndar` 7548
-`vrfRenomearAndar` 7560 · `vrfSalvarObra` 7561 · `vrfConfigMissao` 7575 · `vrfMissaoTab` 7595
-`vrfRenderMissaoSteps` 7600 · `vrfToggleMissao` 7619 · `vrfSalvarMissao` 7633 · `vrfAbrirAndar` 7640
-`vrfToggleEtapa` 7685 · `carregarJsPDF` 7696 · `exportarPDFos` 7714 · `gerarPDFos` 7724
-`vrfExportarPDF` 7835 · `gerarPDFandar` 7848
+`renderVRF` 5497 · `vrfCheckinHoje` 5504 · `vrfCardCheckin` 5508 · `vrfFazerCheckin` 5528
+`vrfSalvarCheckin` 5546 · `renderVRFtecnico` 5563 · `vrfMissaoProgresso` 5623 · `vrfSetTab` 5632
+`vrfRenderMissaoPainel` 5641 · `vrfRenderAndarPainel` 5686 · `vrfToggleTec` 5739 · `vrfAtualizarTabs` 5751
+`vrfAbrirCamera` 5765 · `_assinaturaComprimida` 5772 · `vrfComprimirImagem` 5796 · `vrfSetupCamera` 5844
+`vrfAbrirNota` 5879 · `vrfSalvarNota` 5891 · `vrfVerFoto` 5902 · `vrfExcluirFoto` 5915
+`vrfRelatoriosAtivos` 5925 · `vrfRemoverRelatorio` 5926 · `vrfEnviarRelatorio` 5941 · `renderVRFgestor` 5952
+`renderVRFobras` 6032 · `renderVRFsemAcesso` 6058 · `vrfNovaObraModal` 6062 · `vrfCriarObra` 6074
+`vrfSelecionarObra` 6095 · `renderVRFandares` 6105 · `renderVRFrelatorios` 6139 · `renderVRFmapa` 6157
+`initVRFmapa` 6179 · `vrfCentralizarMapa` 6207 · `renderVRFfotos` 6212 · `vrfVerFotoDetalhe` 6249
+`vrfMissaoResumo` 6271 · `vrfConfigObra` 6290 · `vrfAddAndar` 6312 · `vrfRemoverAndar` 6316
+`vrfRenomearAndar` 6328 · `vrfSalvarObra` 6329 · `vrfConfigMissao` 6342 · `vrfMissaoTab` 6362
+`vrfRenderMissaoSteps` 6367 · `vrfToggleMissao` 6386 · `vrfSalvarMissao` 6400 · `vrfAbrirAndar` 6407
+`vrfToggleEtapa` 6452 · `carregarJsPDF` 6463 · `exportarPDFos` 6475 · `gerarPDFos` 6485
+`vrfExportarPDF` 6595 · `gerarPDFandar` 6607
 
 **CONFIG**
 
-`renderConfig` 7960 · `toggleSet` 8040 · `setField` 8041 · `_templateRamoFallback` 8056
-`_garantirChecklistConfig` 8064 · `_checklistCfgExibicao` 8068 · `renderChecklistConfig` 8071
-`editarItemChecklist` 8090 · `removerItemChecklist` 8101 · `adicionarItemChecklist` 8110
-`renderModuloConfig` 8131 · `salvarModuloConfig` 8139 · `renderVrfFasesConfig` 8164 · `editarEtapaVrf` 8186
-`removerEtapaVrf` 8202 · `adicionarEtapaVrf` 8236 · `renderPrecoConfig` 8257 · `editarPrecoCategoria` 8274
-`removerPrecoCategoria` 8285 · `adicionarPrecoCategoria` 8292 · `setFinanceiroPeriodo` 8317
-`_dentroDoPeriodo` 8318 · `_rotuloPeriodo` 8329 · `financeiroResumo` 8333 · `renderFinanceiroHierarquia` 8350
-`renderFinanceiroNotas` 8384 · `removerNotaFinanceira` 8405 · `adicionarNotaFinanceira` 8416
-`renderFinanceiro` 8435 · `_reconciliarEquipe` 8470 · `renderEquipeConfig` 8515 · `openModalTecnico` 8550
-`_vincularAcessoTecnico` 8609 · `_gerarCodigoConvite` 8630 · `_conviteExpirado` 8652
-`gerarConviteTecnico` 8656 · `revogarConviteTecnico` 8702 · `_revogarConviteSeExistir` 8730
-`_mostrarModalConvite` 8747 · `_copiarConviteCodigo` 8769 · `_atualizarNomeMembro` 8788
-`_renomearTecnicoEmDados` 8809 · `salvarTecnico` 8827 · `removerTecnico` 8890 · `toggleModuloTec` 8933
-`toggleObraTec` 8960 · `emptyState` 8977 · `diasAte` 8978 · `getTecnicoLoc` 8979 · `showModal` 8984
-`closeModal` 8990 · `_temTourVisto` 9118 · `_gravarTourVisto` 9127 · `_temTourViewVisto` 9138
-`_gravarTourViewVisto` 9144 · `_tourAlvoCandidatos` 9167 · `_tourElExiste` 9171
-`_tourAdiarReposicaoAposAbrirSidebar` 9187 · `_tourAdiarReposicaoAposAbrirFloatMenu` 9204
-`_tourElVisivel` 9224 · `_tourExisteProximoVisivel` 9255 · `_tourExisteAnteriorVisivel` 9259
-`_tourIniciar` 9264 · `_tourIniciarView` 9275 · `_tourEntrarView` 9292 · `_tourAvancar` 9310
-`_tourMostrarPasso` 9319 · `_tourReposicionar` 9366 · `_tourFechar` 9392 · `openModalOS` 9416 · `criarOS` 9442
-`_selectTecnicoReatribuir` 9486 · `reatribuirOS` 9501 · `openDetalhe` 9512 · `salvarNota` 9603
-`salvarValorOS` 9607 · `excluirOS` 9618 · `revisarOS` 9619 · `openModalManut` 9622 · `criarManut` 9647
-`salvarManutEdicao` 9670 · `_reofereceAgenda` 9701 · `openModalManutEdit` 9720 · `excluirManut` 9757
-`concluirManut` 9758 · `criarOSdeManut` 9769 · `agendarProximaManut` 9774 · `_clienteUniao` 9781
-`_normNome` 9798 · `_clienteNomeEmUso` 9809 · `_clienteGrafias` 9825 · `_clienteNomeEmUsoAoCriar` 9847
-`openModalCliente` 9864 · `_clienteContagem` 9882 · `_confirmarFusaoCliente` 9892 · `_avisarFalhaCliente` 9908
-`_aplicarCliente` 9938 · `criarCliente` 10021 · `_clienteFixado` 10073 · `menuCliente` 10077
-`selecionarVariosClientes` 10125 · `excluirCliente` 10136 · `fixarCliente` 10178
-`openHistoricoCliente` 10219 · `abrirGoogleAgenda` 10248 · `_painelMapaConteudoHtml` 10272
-`_renderPainelMapa` 10297 · `abrirPainelMapa` 10314 · `fecharPainelMapa` 10320
-`toggleColapsoPainelMapa` 10321 · `_carregarAvatarSvg` 10327 · `_avatarMarkerHtml` 10344 · `initMapa` 10354
-`atualizarMarcadores` 10364 · `loadLeaflet` 10446 · `renderTecnicoApp` 10467 · `meuAvatarBtnLabel` 10494
-`abrirEscolhaAvatar` 10497 · `escolherMeuAvatar` 10514 · `secTec` 10521 · `afterTecnicoRender` 10534
-`_temConsentimentoGPS` 10554 · `_gravarConsentimentoGPS` 10563 · `_distM` 10571 · `ultimoCheckinHojeTs` 10579
-`meuLive` 10603 · `liveAtivo` 10604 · `liveRestanteMs` 10605 · `fmtDuracaoMs` 10606 · `toggleGPS` 10612
-`toggleLive` 10613 · `_mostrarConsentimentoGPS` 10620 · `_confirmarConsentimentoGPS` 10633
-`iniciarLive` 10640 · `pararLive` 10675 · `_ligarWatchLive` 10687 · `liveRegistrarPonto` 10696
-`_pedirWakeLock` 10720 · `_soltarWakeLock` 10728 · `_ligarGuardaLive` 10734 · `retomarLiveSePreciso` 10745
-`salvarPosicao` 10762 · `msgErroGPS` 10768 · `updateGPSLabel` 10776 · `liveBlocoHTML` 10784
-`getExecTarefa` 10805 · `renderTarefas` 10808 · `renderTarefasGestor` 10813 · `openModalTarefa` 10843
-`salvarTarefa` 10862 · `excluirTarefa` 10879 · `verTarefaDetalhe` 10886 · `renderTarefasTecnico` 10909
-`abrirTarefa` 10935 · `voltarTarefa` 10936 · `rerenderTarefaExec` 10937 · `renderExecTarefa` 10939
-`setupTarefaCam` 10981 · `tarefaRemoverFoto` 11021 · `tarefaSalvarNota` 11034 · `tarefaCheckin` 11042
-`tarefaFinalizarCheckin` 11064 · `abrirMapaCoord` 11083 · `tarefaCheckinHoje` 11106 · `concluirTarefa` 11111
-`_lembrarExecucao` 11132 · `_esquecerExecucao` 11136 · `_retomarExecucaoSePreciso` 11140
-`abrirExecucao` 11152 · `renderExecucao` 11162 · `switchEquipTab` 11216 · `updEquip` 11237
-`onEquipFoto` 11238 · `renderChecklistExec` 11264 · `toggleCheck` 11292 · `onCheckFoto` 11301
-`execCheckin` 11316 · `finalizarCheckin` 11338 · `initSigCanvas` 11348 · `limparSig` 11360
-`_pendenciasParaConcluir` 11366 · `verificarConcluir` 11390 · `execConcluir` 11405 · `saveExecOS` 11423
-`voltarExec` 11424 · `renderManutTecnico` 11427 · `startNotifChecker` 11449 · `checkManutencoes` 11475
-`notificarNavegador` 11493 · `enviarEmailManut` 11500 · `enviarSMSManut` 11501 · `agendarLonge` 11521
-`cancelarLonge` 11530 · `_pubToken` 11534 · `pubURL` 11541 · `_thumbKey` 11542 · `_thumb` 11547
-`pubPayloadOS` 11571 · `pubPayloadObra` 11601 · `publicarAcompanhamento` 11658 · `_precisaNovoToken` 11683
-`gerarLinkOS` 11689 · `conferirLinkNoServidor` 11709 · `gerarLinkObra` 11727 · `abrirModalLink` 11737
-`revogarLink` 11805 · `emitirEnderecoNovo` 11828 · `marcarLinkEnviado` 11851 · `copiarLinkPub` 11860
-`agendarRepublicacao` 11880 · `republicarAtivos` 11885 · `_pubRotaToken` 11908 · `_mostrarLinkAntigo` 11916
-`iniciarModoPublico` 11935 · `_pubOuvirToken` 11957 · `renderPublicoErro` 11999 · `_pubStatusLbl` 12003
-`renderPublico` 12006 · `pubZoom` 12066 · `_lerMarcaRecarga` 12162 · `_marcarRecarga` 12177
-`_campoComTextoNaoSalvo` 12194 · `_porQueNaoRecarregarAgora` 12210 · `_recarregarQuandoSeguro` 12260
-`_motivoParaPessoa` 12310 · `_pedidoDaFaixa` 12328 · `_logFaixa` 12336 · `_recarregarPorFaltaDeNuvem` 12350
-`_tentarDeNovoPelaFaixa` 12382 · `_acenderFaixaVersao` 12412 · `_desenharIconeVersao` 12433
-`_medirAvisoVersao` 12448 · `_mostrarMotivoVersao` 12468 · `_devolverBotaoAtualizar` 12477
-`_esperarResolve` 12493 · `_apressarAtualizacao` 12507 · `_avisarVersaoNova` 12543
-`_avisarVersaoVelhaPorErro` 12556
+`renderConfig` 6716 · `toggleSet` 6796 · `setField` 6797 · `_templateRamoFallback` 6801
+`_garantirChecklistConfig` 6806 · `_checklistCfgExibicao` 6810 · `renderChecklistConfig` 6813
+`editarItemChecklist` 6832 · `removerItemChecklist` 6843 · `adicionarItemChecklist` 6852
+`renderModuloConfig` 6866 · `salvarModuloConfig` 6874 · `renderVrfFasesConfig` 6889 · `editarEtapaVrf` 6911
+`removerEtapaVrf` 6925 · `adicionarEtapaVrf` 6947 · `renderPrecoConfig` 6963 · `editarPrecoCategoria` 6980
+`removerPrecoCategoria` 6990 · `adicionarPrecoCategoria` 6997 · `setFinanceiroPeriodo` 7012
+`_dentroDoPeriodo` 7013 · `_rotuloPeriodo` 7024 · `financeiroResumo` 7028 · `renderFinanceiroHierarquia` 7045
+`renderFinanceiroNotas` 7076 · `removerNotaFinanceira` 7092 · `adicionarNotaFinanceira` 7103
+`renderFinanceiro` 7122
+
+**GESTÃO DE TÉCNICOS (Configurações)**
+
+`_reconciliarEquipe` 7151 · `renderEquipeConfig` 7187 · `openModalTecnico` 7220
+`_vincularAcessoTecnico` 7273 · `_gerarCodigoConvite` 7290 · `_conviteExpirado` 7302
+`gerarConviteTecnico` 7306 · `revogarConviteTecnico` 7337 · `_revogarConviteSeExistir` 7354
+`_mostrarModalConvite` 7370 · `_copiarConviteCodigo` 7392 · `_atualizarNomeMembro` 7408
+`_renomearTecnicoEmDados` 7416 · `salvarTecnico` 7432 · `removerTecnico` 7486 · `toggleModuloTec` 7522
+`toggleObraTec` 7542 · `emptyState` 7559 · `diasAte` 7560 · `getTecnicoLoc` 7561
+
+**MODAIS**
+
+`showModal` 7564 · `closeModal` 7567 · `_temTourVisto` 7670 · `_gravarTourVisto` 7679
+`_temTourViewVisto` 7687 · `_gravarTourViewVisto` 7693 · `_tourAlvoCandidatos` 7703 · `_tourElExiste` 7707
+`_tourAdiarReposicaoAposAbrirSidebar` 7719 · `_tourAdiarReposicaoAposAbrirFloatMenu` 7733
+`_tourElVisivel` 7747 · `_tourExisteProximoVisivel` 7775 · `_tourExisteAnteriorVisivel` 7779
+`_tourIniciar` 7784 · `_tourIniciarView` 7793 · `_tourEntrarView` 7802 · `_tourAvancar` 7815
+`_tourMostrarPasso` 7824 · `_tourReposicionar` 7857 · `_tourFechar` 7883 · `openModalOS` 7903 · `criarOS` 7929
+`_selectTecnicoReatribuir` 7962 · `reatribuirOS` 7975 · `openDetalhe` 7986 · `salvarNota` 8067
+`salvarValorOS` 8069 · `excluirOS` 8079 · `revisarOS` 8080 · `openModalManut` 8083 · `criarManut` 8108
+`salvarManutEdicao` 8129 · `_reofereceAgenda` 8156 · `openModalManutEdit` 8175 · `excluirManut` 8212
+`concluirManut` 8213 · `criarOSdeManut` 8224 · `agendarProximaManut` 8229 · `_clienteUniao` 8232
+`_normNome` 8243 · `_clienteNomeEmUso` 8247 · `_clienteGrafias` 8259 · `_clienteNomeEmUsoAoCriar` 8269
+`openModalCliente` 8280 · `_clienteContagem` 8297 · `_confirmarFusaoCliente` 8302 · `_avisarFalhaCliente` 8315
+`_aplicarCliente` 8326 · `criarCliente` 8398 · `_clienteFixado` 8437 · `menuCliente` 8441
+`selecionarVariosClientes` 8468 · `excluirCliente` 8472 · `fixarCliente` 8500 · `openHistoricoCliente` 8530
+`abrirGoogleAgenda` 8553
+
+**MAPA (Leaflet)**
+
+`_painelMapaConteudoHtml` 8571 · `_renderPainelMapa` 8594 · `abrirPainelMapa` 8611 · `fecharPainelMapa` 8617
+`toggleColapsoPainelMapa` 8618 · `_carregarAvatarSvg` 8622 · `_avatarMarkerHtml` 8635 · `initMapa` 8645
+`atualizarMarcadores` 8655 · `loadLeaflet` 8724
+
+**APP DO TÉCNICO (dentro do mesmo arquivo)**
+
+`renderTecnicoApp` 8742 · `meuAvatarBtnLabel` 8767 · `abrirEscolhaAvatar` 8770 · `escolherMeuAvatar` 8787
+`secTec` 8794 · `afterTecnicoRender` 8807 · `_temConsentimentoGPS` 8822 · `_gravarConsentimentoGPS` 8831
+`_distM` 8839 · `ultimoCheckinHojeTs` 8847 · `meuLive` 8865 · `liveAtivo` 8866 · `liveRestanteMs` 8867
+`fmtDuracaoMs` 8868 · `toggleGPS` 8874 · `toggleLive` 8875 · `_mostrarConsentimentoGPS` 8882
+`_confirmarConsentimentoGPS` 8895 · `iniciarLive` 8902 · `pararLive` 8937 · `_ligarWatchLive` 8949
+`liveRegistrarPonto` 8958 · `_pedirWakeLock` 8981 · `_soltarWakeLock` 8989 · `_ligarGuardaLive` 8995
+`retomarLiveSePreciso` 9006 · `salvarPosicao` 9019 · `msgErroGPS` 9025 · `updateGPSLabel` 9033
+`liveBlocoHTML` 9041
+
+**TAREFAS ADICIONAIS (personalizadas)**
+
+`getExecTarefa` 9060 · `renderTarefas` 9063 · `renderTarefasGestor` 9068 · `openModalTarefa` 9098
+`salvarTarefa` 9117 · `excluirTarefa` 9134 · `verTarefaDetalhe` 9141 · `renderTarefasTecnico` 9164
+`abrirTarefa` 9190 · `voltarTarefa` 9191 · `rerenderTarefaExec` 9192 · `renderExecTarefa` 9194
+`setupTarefaCam` 9236 · `tarefaRemoverFoto` 9270 · `tarefaSalvarNota` 9279 · `tarefaCheckin` 9287
+`tarefaFinalizarCheckin` 9309 · `abrirMapaCoord` 9328 · `tarefaCheckinHoje` 9351 · `concluirTarefa` 9356
+`_lembrarExecucao` 9372 · `_esquecerExecucao` 9376 · `_retomarExecucaoSePreciso` 9380 · `abrirExecucao` 9392
+`renderExecucao` 9402 · `switchEquipTab` 9453 · `updEquip` 9474 · `onEquipFoto` 9475
+`renderChecklistExec` 9497 · `toggleCheck` 9525 · `onCheckFoto` 9534 · `execCheckin` 9549
+`finalizarCheckin` 9570 · `initSigCanvas` 9580 · `limparSig` 9592 · `_pendenciasParaConcluir` 9595
+`verificarConcluir` 9619 · `execConcluir` 9634 · `saveExecOS` 9652 · `voltarExec` 9653
+`renderManutTecnico` 9656
+
+**NOTIFICAÇÕES DE MANUTENÇÃO**
+
+`startNotifChecker` 9676 · `checkManutencoes` 9701 · `notificarNavegador` 9719 · `enviarEmailManut` 9726
+`enviarSMSManut` 9727 · `agendarLonge` 9735 · `cancelarLonge` 9744 · `_pubToken` 9748 · `pubURL` 9755
+`_thumbKey` 9756 · `_thumb` 9760 · `pubPayloadOS` 9784 · `pubPayloadObra` 9814 · `publicarAcompanhamento` 9863
+`_precisaNovoToken` 9880 · `gerarLinkOS` 9886 · `conferirLinkNoServidor` 9899 · `gerarLinkObra` 9913
+`abrirModalLink` 9923 · `revogarLink` 9979 · `emitirEnderecoNovo` 9999 · `marcarLinkEnviado` 10021
+`copiarLinkPub` 10030 · `agendarRepublicacao` 10048 · `republicarAtivos` 10053 · `_pubRotaToken` 10068
+`_mostrarLinkAntigo` 10076 · `iniciarModoPublico` 10090 · `_pubOuvirToken` 10107 · `renderPublicoErro` 10143
+`_pubStatusLbl` 10147 · `renderPublico` 10150 · `pubZoom` 10210 · `_lerMarcaRecarga` 10261
+`_marcarRecarga` 10273 · `_campoComTextoNaoSalvo` 10283 · `_porQueNaoRecarregarAgora` 10296
+`_recarregarQuandoSeguro` 10318 · `_motivoParaPessoa` 10356 · `_pedidoDaFaixa` 10371 · `_logFaixa` 10376
+`_recarregarPorFaltaDeNuvem` 10383 · `_tentarDeNovoPelaFaixa` 10406 · `_acenderFaixaVersao` 10430
+`_desenharIconeVersao` 10444 · `_medirAvisoVersao` 10453 · `_mostrarMotivoVersao` 10470
+`_devolverBotaoAtualizar` 10479 · `_esperarResolve` 10489 · `_apressarAtualizacao` 10498
+`_avisarVersaoNova` 10530 · `_avisarVersaoVelhaPorErro` 10539
 
 ## Estado de topo de arquivo
 
-`firebaseConfig` 1239 · `fbApp` 1249 · `WORKSPACE` 1250 · `WORKSPACE_RAMO` 1251 · `WORKSPACE_NOME` 1252
-`_signupInProgress` 1253 · `SYNC_KEYS` 1269 · `POSICAO_KEYS` 1315 · `KEYS_VIGIADAS` 1316 · `_quietWrite` 1319
-`_bootDone` 1320 · `_lastPushKey` 1321 · `_snapshot` 1322 · `IDB_NOME` 1340 · `_idbConn` 1341
-`FOTO_CACHE_MAX` 1425 · `_fotoCache` 1426 · `_opsEmVoo` 1452 · `_pintorLigado` 1534 · `DOC_LIMITE_BYTES` 1592
-`DOC_ALERTA_BYTES` 1593 · `_falhasEnvio` 1598 · `_falhasLeitura` 1603 · `_chavesQuaseCheias` 1604
-`_versaoNovaDisponivel` 1608 · `NOMES_DOC` 1611 · `_rondaNuvem` 1661 · `ITEM_LISTS` 1747 · `LEAF_MAPS` 1749
-`CHAVE_FOTOS` 1759 · `FOTOS_PREFIXO` 1762 · `FOTO_OS_PREFIXO` 1777 · `MIGR_IDB_CHAVE` 1934
-`MIGR_IDB_OT_CHAVE` 2017 · `FOTO_OBRA_PREFIXO` 2106 · `MIGR_FOTOS_CHAVE` 2249 · `FOTO_TAREFA_PREFIXO` 2275
-`SEP` 2491 · `_pend` 2496 · `_localTouch` 2497 · `PUB_KEYS` 2590 · `_avisoMemoriaAberto` 2607
-`_interceptorOk` 2679 · `_pollTimer` 2695 · `_enviandoRecuperacao` 2900 · `_tentandoNovamente` 2963
-`RAMO_RESERVADOS` 3007 · `RAMO_CHAVES_PERIGOSAS` 3008 · `_prestadorEntrando` 3123 · `_consumindoConvite` 3165
-`_pushTimers` 3222 · `APPEND_LISTS` 3224 · `MERGE_MAPS` 3232 · `IMMEDIATE_KEYS` 3234 · `_posicoesPorUid` 3303
-`_nomesAmbiguosAvisados` 3307 · `_avisouPosicaoSemUid` 3498 · `_avisouSemPosicaoLocal` 3499
-`_proximaTentativaLeitura` 3603 · `_filaSync` 4253 · `fbUnsubs` 4475 · `_avisouSessaoExpirada` 4671
-`_fbLogs` 4697 · `tecnicos` 4912 · `AVATAR_IDS` 4925 · `avataresTecnicos` 4926 · `ICONS` 4940
-`NAV_ITEMS` 4989 · `VRF_FASES` 4998 · `VRF_TOTAL_ETAPAS` 5010 · `vrfFasesConfig` 5020 · `vrfObras` 5041
-`vrfObraAtualId` 5049 · `_mudouNaMigracaoTecVrfObras` 5088 · `vrfProgresso` 5128 · `vrfFotos` 5129
-`vrfNotas` 5130 · `vrfRelatorios` 5131 · `vrfCheckins` 5132 · `localizacaoHistorico` 5138 · `tarefas` 5153
-`liveTracks` 5155 · `vrfFotosMeta` 5157 · `vrfFloorTab` 5163 · `CHECKLIST_BASE` 5215 · `CHECKLIST_MANUT` 5227
-`CHECKLIST_PREDIAL_BASE` 5237 · `CHECKLIST_PREDIAL_MANUT` 5249 · `RAMO_TEMPLATES` 5261
-`checklistConfig` 5271 · `PRECO_TEMPLATES` 5318 · `precoConfig` 5345 · `moduloConfig` 5394 · `ETAPAS` 5430
-`ETAPA_LBL` 5431 · `session` 5434 · `osList` 5435 · `clientes` 5436 · `manutencoes` 5437 · `settings` 5438
-`financeiroNotas` 5439 · `currentView` 5440 · `currentFilter` 5441 · `currentDetailId` 5442
-`mapaInstance` 5443 · `mapaMarkers` 5444 · `mapaTrails` 5445 · `_encerrandoPorRemocao` 5738
-`_compartilhando` 5781 · `_avalNota` 5835 · `VIEW_META` 5891 · `navbarContexto` 5936 · `_TLD_GOOGLE` 6031
-`_ultimoMapaId` 6087 · `_histLocAbertos` 6649 · `_vrfFotoTarget` 6949 · `_fotoEmProcessamento` 6982
-`_travaFotoTimer` 6983 · `FOTO_MAX_BYTES` 6987 · `vrfMapaInstance` 7387 · `_vrfMissaoAndarIdx` 7574
-`financeiroPeriodo` 8316 · `_reconciliandoEquipe` 8469 · `CONVITE_VALIDADE_MS` 8651 · `_timerFecharModal` 8989
-`TOUR_VERSAO` 9015 · `TOUR_GESTOR` 9017 · `TOUR_TECNICO` 9031 · `TOUR_VIEWS_GESTOR` 9048
-`TOUR_VIEWS_TECNICO` 9097 · `_tourPassos` 9109 · `_tourIndice` 9110 · `_tourResizeHandler` 9111
-`_tourContextoAtual` 9115 · `mapaPainelAberto` 10269 · `mapaPainelColapsado` 10270 · `_avatarSvgCache` 10326
-`gpsWatchId` 10542 · `LIVE_DURACAO_MS` 10543 · `LIVE_INTERVALO_MS` 10544 · `LIVE_DIST_MIN_M` 10545
-`LIVE_MAX_PONTOS` 10546 · `_liveUltimoReg` 10547 · `_liveWakeLock` 10548 · `_liveGuardTimer` 10549
-`GPS_CONSENT_VERSAO` 10553 · `execTarefaId` 10804 · `TF_LABEL` 10806 · `execOS` 11124 · `EXEC_ABERTA` 11131
-`sigCtx` 11347 · `PUB_LIMITE_BYTES` 11510 · `PUB_VALIDADE_MS` 11513 · `MAX_TIMEOUT_MS` 11520
-`_thumbCache` 11531 · `_pubUltimo` 11532 · `_pubTimer` 11879 · `_pubRota` 12072 · `_TINHA_CONTROLADOR` 12120
-`RECARGA_ESPERA_MS` 12121 · `RECARGA_CARENCIA_MS` 12122 · `RECARGA_TETO` 12123 · `RECARGA_MARCA` 12124
-`PROCURA_MINIMA_MS` 12125 · `BOTAO_ATUALIZAR_TETO_MS` 12126 · `MOTIVO_PUBLICO` 12130 · `_timerRecarga` 12131
-`_timerBotaoAtualizar` 12132 · `_recargaManualPedida` 12133 · `_recargaPedida` 12134
-`_ultimoMotivoAdiado` 12135 · `_timerFaixa` 12144 · `_ultimoMotivoFaixa` 12145 · `_ultimaProcura` 12146
-`_versaoNovaDetectada` 12155
+`firebaseConfig` 1152 · `fbApp` 1162 · `WORKSPACE` 1163 · `WORKSPACE_RAMO` 1164 · `WORKSPACE_NOME` 1165
+`_signupInProgress` 1166 · `SYNC_KEYS` 1172 · `POSICAO_KEYS` 1182 · `KEYS_VIGIADAS` 1183 · `_quietWrite` 1186
+`_bootDone` 1187 · `_lastPushKey` 1188 · `_snapshot` 1189 · `IDB_NOME` 1193 · `_idbConn` 1194
+`FOTO_CACHE_MAX` 1260 · `_fotoCache` 1261 · `_opsEmVoo` 1269 · `_pintorLigado` 1336 · `DOC_LIMITE_BYTES` 1390
+`DOC_ALERTA_BYTES` 1391 · `_falhasEnvio` 1396 · `_falhasLeitura` 1398 · `_chavesQuaseCheias` 1399
+`_versaoNovaDisponivel` 1401 · `NOMES_DOC` 1404 · `_rondaNuvem` 1443 · `ITEM_LISTS` 1506 · `LEAF_MAPS` 1508
+`CHAVE_FOTOS` 1511 · `FOTOS_PREFIXO` 1513 · `FOTO_OS_PREFIXO` 1518 · `MIGR_IDB_CHAVE` 1637
+`MIGR_IDB_OT_CHAVE` 1696 · `FOTO_OBRA_PREFIXO` 1769 · `MIGR_FOTOS_CHAVE` 1881 · `FOTO_TAREFA_PREFIXO` 1891
+`SEP` 2049 · `_pend` 2052 · `_localTouch` 2053 · `PUB_KEYS` 2139 · `_avisoMemoriaAberto` 2151
+`_interceptorOk` 2212 · `_pollTimer` 2227 · `_enviandoRecuperacao` 2386 · `_tentandoNovamente` 2445
+`RAMO_RESERVADOS` 2474 · `RAMO_CHAVES_PERIGOSAS` 2475 · `_prestadorEntrando` 2562 · `_consumindoConvite` 2600
+`_pushTimers` 2653 · `APPEND_LISTS` 2655 · `MERGE_MAPS` 2657 · `IMMEDIATE_KEYS` 2659 · `_posicoesPorUid` 2692
+`_nomesAmbiguosAvisados` 2695 · `_avisouPosicaoSemUid` 2838 · `_avisouSemPosicaoLocal` 2839
+`_proximaTentativaLeitura` 2924 · `_filaSync` 3474 · `fbUnsubs` 3662 · `_avisouSessaoExpirada` 3823
+`_fbLogs` 3845 · `tecnicos` 4013 · `AVATAR_IDS` 4019 · `avataresTecnicos` 4020 · `ICONS` 4030
+`NAV_ITEMS` 4072 · `VRF_FASES` 4081 · `VRF_TOTAL_ETAPAS` 4093 · `vrfFasesConfig` 4096 · `vrfObras` 4107
+`vrfObraAtualId` 4115 · `_mudouNaMigracaoTecVrfObras` 4136 · `vrfProgresso` 4172 · `vrfFotos` 4173
+`vrfNotas` 4174 · `vrfRelatorios` 4175 · `vrfCheckins` 4176 · `localizacaoHistorico` 4179 · `tarefas` 4192
+`liveTracks` 4194 · `vrfFotosMeta` 4196 · `vrfFloorTab` 4202 · `CHECKLIST_BASE` 4247 · `CHECKLIST_MANUT` 4259
+`CHECKLIST_PREDIAL_BASE` 4269 · `CHECKLIST_PREDIAL_MANUT` 4279 · `RAMO_TEMPLATES` 4289
+`checklistConfig` 4295 · `PRECO_TEMPLATES` 4325 · `precoConfig` 4346 · `moduloConfig` 4375 · `ETAPAS` 4402
+`ETAPA_LBL` 4403 · `session` 4406 · `osList` 4407 · `clientes` 4408 · `manutencoes` 4409 · `settings` 4410
+`financeiroNotas` 4411 · `currentView` 4412 · `currentFilter` 4413 · `currentDetailId` 4414
+`mapaInstance` 4415 · `mapaMarkers` 4416 · `mapaTrails` 4417 · `_encerrandoPorRemocao` 4688
+`_compartilhando` 4726 · `_avalNota` 4771 · `VIEW_META` 4827 · `navbarContexto` 4868 · `_TLD_GOOGLE` 4936
+`_ultimoMapaId` 4976 · `_histLocAbertos` 5469 · `_vrfFotoTarget` 5764 · `_fotoEmProcessamento` 5791
+`_travaFotoTimer` 5792 · `FOTO_MAX_BYTES` 5794 · `vrfMapaInstance` 6156 · `_vrfMissaoAndarIdx` 6341
+`financeiroPeriodo` 7011 · `_reconciliandoEquipe` 7150 · `CONVITE_VALIDADE_MS` 7301 · `_timerFecharModal` 7566
+`TOUR_VERSAO` 7580 · `TOUR_GESTOR` 7582 · `TOUR_TECNICO` 7596 · `TOUR_VIEWS_GESTOR` 7605
+`TOUR_VIEWS_TECNICO` 7651 · `_tourPassos` 7663 · `_tourIndice` 7664 · `_tourResizeHandler` 7665
+`_tourContextoAtual` 7667 · `mapaPainelAberto` 8568 · `mapaPainelColapsado` 8569 · `_avatarSvgCache` 8621
+`gpsWatchId` 8811 · `LIVE_DURACAO_MS` 8812 · `LIVE_INTERVALO_MS` 8813 · `LIVE_DIST_MIN_M` 8814
+`LIVE_MAX_PONTOS` 8815 · `_liveUltimoReg` 8816 · `_liveWakeLock` 8817 · `_liveGuardTimer` 8818
+`GPS_CONSENT_VERSAO` 8821 · `execTarefaId` 9059 · `TF_LABEL` 9061 · `execOS` 9369 · `EXEC_ABERTA` 9371
+`sigCtx` 9579 · `PUB_LIMITE_BYTES` 9730 · `PUB_VALIDADE_MS` 9732 · `MAX_TIMEOUT_MS` 9734 · `_thumbCache` 9745
+`_pubUltimo` 9746 · `_pubTimer` 10047 · `_pubRota` 10216 · `_TINHA_CONTROLADOR` 10239
+`RECARGA_ESPERA_MS` 10240 · `RECARGA_CARENCIA_MS` 10241 · `RECARGA_TETO` 10242 · `RECARGA_MARCA` 10243
+`PROCURA_MINIMA_MS` 10244 · `BOTAO_ATUALIZAR_TETO_MS` 10245 · `MOTIVO_PUBLICO` 10247 · `_timerRecarga` 10248
+`_timerBotaoAtualizar` 10249 · `_recargaManualPedida` 10250 · `_recargaPedida` 10251
+`_ultimoMotivoAdiado` 10252 · `_timerFaixa` 10254 · `_ultimoMotivoFaixa` 10255 · `_ultimaProcura` 10256
+`_versaoNovaDetectada` 10258
 
 ## Elementos com `id` (primeira ocorrência)
 
-`splashScreen` 974 · `loginScreen` 976 · `loginBox` 979 · `loginTitle` 980 · `loginEmail` 983
-`loginPass` 987 · `loginHint` 990 · `linkCriarContaTecnico` 993 · `recuperarBox` 1010 · `recInstrucao` 1013
-`recFormulario` 1014 · `recEmail` 1015 · `btnRecuperar` 1016 · `recEnviado` 1021 · `recEmailEco` 1023
-`cadastroBox` 1032 · `cadEmpresa` 1035 · `cadRamo` 1037 · `cadRamoOutroWrap` 1044 · `cadRamoOutro` 1044
-`cadNome` 1045 · `cadEmail` 1046 · `cadSenha` 1047 · `prestadorBox` 1055 · `prestNome` 1059
-`prestEmail` 1060 · `prestSenha` 1061 · `prestCodigo` 1062 · `semAcessoBox` 1067 · `conviteNome` 1071
-`conviteCodigo` 1072 · `semAcessoUidWrap` 1078 · `semAcessoUid` 1078 · `pendenteBox` 1083 · `app` 1092
-`backdrop` 1093 · `navbar` 1096 · `navbarBtns` 1103 · `fabNovo` 1111 · `floatMenuBackdrop` 1116
-`floatMenuOptions` 1117 · `floatMenuBtn` 1118 · `sidebar` 1123 · `navico-splits` 1131 · `navLblSplit` 1131
-`navico-vrf` 1134 · `navico-tarefas` 1137 · `navLblTarefas` 1137 · `navico-financeiro` 1140
-`navico-config` 1145 · `userAvatar` 1157 · `userName` 1159 · `userRole` 1160 · `mainArea` 1169
-`topTitle` 1174 · `topSub` 1175 · `topDate` 1179 · `syncBtn` 1180 · `viewToggle` 1183 · `tgDesktop` 1184
-`tgMobile` 1185 · `syncAlerta` 1199 · `contentArea` 1201 · `toast` 1207 · `avisoVersao` 1221
-`avisoVersaoIco` 1222 · `avisoVersaoMotivo` 1223 · `avisoVersaoBtn` 1224 · `lightbox` 1227
-`lightboxImg` 1227 · `modalRoot` 1230 · `tourRoot` 1233 · `avalNotas` 5844 · `avalTexto` 5848
-`osGridContainer` 6419 · `mapaBox` 6606 · `mapaPainelInfo` 6607 · `mapaCardEquipe` 6609
-`mapaCardHistorico` 6613 · `vrfTabs` 6792 · `vrfPainel` 6795 · `vrfRespNome` 6799 · `vrfObs` 6800
-`vrfCameraInput` 6804 · `vrfNotaTxt` 7097 · `vrfNovaObraNome` 7292 · `vrfNovaObraEndereco` 7293
-`vrfMapaBox` 7396 · `vrfNome` 7531 · `vrfEndereco` 7532 · `vrfMeta` 7533 · `vrfAndaresList` 7535
-`vrfMissaoTabs` 7585 · `vrfMissaoAndarAtual` 7586 · `vrfMissaoSteps` 7587 · `diagStatus` 8029
-`diagTamanhos` 8032 · `diagAparelho` 8034 · `diagLogBody` 8036 · `moduloNome` 8135 · `moduloDesc` 8136
-`novaCategoriaPreco` 8270 · `notaPrestador` 8390 · `notaValor` 8391 · `notaObs` 8393 · `finPeriodo` 8441
-`finHierarquiaCard` 8453 · `tNome` 8557 · `tUid` 8561 · `modCardSplit` 8566 · `tSplit` 8567
-`modCardVrf` 8572 · `tVrf` 8573 · `conviteCodigoInput` 8757 · `curOverlay` 8984 · `tourBackdrop` 9329
-`tourSpot` 9330 · `tourCard` 9331 · `oCliente` 9420 · `clientesList` 9421 · `oEndereco` 9422 · `oTipo` 9424
-`oTecnico` 9427 · `oData` 9430 · `oHora` 9431 · `oSplits` 9433 · `oObs` 9434 · `notaGestor` 9559
-`osValor` 9565 · `osValorStatus` 9566 · `mCliente` 9627 · `mEndereco` 9629 · `mData` 9631 · `mTecnico` 9632
-`mTipo` 9635 · `mRecorrencia` 9636 · `mObs` 9638 · `meData` 9727 · `meTipo` 9734 · `meRecorrencia` 9737
-`meEndereco` 9742 · `meObs` 9743 · `cNome` 9870 · `cEndereco` 9871 · `cContato` 9872 · `gpsLabel` 10486
-`tfNome` 10849 · `tfDesc` 10850 · `tfTec` 10851 · `tfMax` 10852 · `tfNotas` 10854 · `tarefaNota` 10946
-`btnTarefaCheckin` 10957 · `tarefaCamInput` 10970 · `coordMapaBox` 11087 · `equipPanelArea` 11184
-`checklistArea` 11191 · `sigCanvas` 11198 · `pendConcluir` 11202 · `btnConcluir` 11203 · `pubLinkInput` 11779
-`pubZoom` 12064 · `pubZoomImg` 12064
+`splashScreen` 913 · `loginScreen` 915 · `loginBox` 918 · `loginTitle` 919 · `loginEmail` 922
+`loginPass` 926 · `loginHint` 929 · `linkCriarContaTecnico` 932 · `recuperarBox` 944 · `recInstrucao` 947
+`recFormulario` 948 · `recEmail` 949 · `btnRecuperar` 950 · `recEnviado` 954 · `recEmailEco` 956
+`cadastroBox` 965 · `cadEmpresa` 968 · `cadRamo` 970 · `cadRamoOutroWrap` 977 · `cadRamoOutro` 977
+`cadNome` 978 · `cadEmail` 979 · `cadSenha` 980 · `prestadorBox` 986 · `prestNome` 990 · `prestEmail` 991
+`prestSenha` 992 · `prestCodigo` 993 · `semAcessoBox` 998 · `conviteNome` 1002 · `conviteCodigo` 1003
+`semAcessoUidWrap` 1009 · `semAcessoUid` 1009 · `pendenteBox` 1014 · `app` 1023 · `backdrop` 1024
+`navbar` 1027 · `navbarBtns` 1034 · `fabNovo` 1042 · `floatMenuBackdrop` 1047 · `floatMenuOptions` 1048
+`floatMenuBtn` 1049 · `sidebar` 1054 · `navico-splits` 1062 · `navLblSplit` 1062 · `navico-vrf` 1065
+`navico-tarefas` 1068 · `navLblTarefas` 1068 · `navico-financeiro` 1071 · `navico-config` 1076
+`userAvatar` 1088 · `userName` 1090 · `userRole` 1091 · `mainArea` 1100 · `topTitle` 1105 · `topSub` 1106
+`topDate` 1110 · `syncBtn` 1111 · `viewToggle` 1114 · `tgDesktop` 1115 · `tgMobile` 1116 · `syncAlerta` 1125
+`contentArea` 1127 · `toast` 1133 · `avisoVersao` 1136 · `avisoVersaoIco` 1137 · `avisoVersaoMotivo` 1138
+`avisoVersaoBtn` 1139 · `lightbox` 1142 · `lightboxImg` 1142 · `modalRoot` 1145 · `tourRoot` 1148
+`avalNotas` 4780 · `avalTexto` 4784 · `osGridContainer` 5265 · `mapaBox` 5430 · `mapaPainelInfo` 5431
+`mapaCardEquipe` 5433 · `mapaCardHistorico` 5437 · `vrfTabs` 5607 · `vrfPainel` 5610 · `vrfRespNome` 5614
+`vrfObs` 5615 · `vrfCameraInput` 5619 · `vrfNotaTxt` 5884 · `vrfNovaObraNome` 6066
+`vrfNovaObraEndereco` 6067 · `vrfMapaBox` 6164 · `vrfNome` 6299 · `vrfEndereco` 6300 · `vrfMeta` 6301
+`vrfAndaresList` 6303 · `vrfMissaoTabs` 6352 · `vrfMissaoAndarAtual` 6353 · `vrfMissaoSteps` 6354
+`diagStatus` 6785 · `diagTamanhos` 6788 · `diagAparelho` 6790 · `diagLogBody` 6792 · `moduloNome` 6870
+`moduloDesc` 6871 · `novaCategoriaPreco` 6976 · `notaPrestador` 7082 · `notaValor` 7083 · `notaObs` 7085
+`finPeriodo` 7128 · `finHierarquiaCard` 7140 · `tNome` 7227 · `tUid` 7231 · `modCardSplit` 7236
+`tSplit` 7237 · `modCardVrf` 7242 · `tVrf` 7243 · `conviteCodigoInput` 7380 · `curOverlay` 7564
+`tourBackdrop` 7834 · `tourSpot` 7835 · `tourCard` 7836 · `oCliente` 7907 · `clientesList` 7908
+`oEndereco` 7909 · `oTipo` 7911 · `oTecnico` 7914 · `oData` 7917 · `oHora` 7918 · `oSplits` 7920 · `oObs` 7921
+`notaGestor` 8033 · `osValor` 8039 · `osValorStatus` 8040 · `mCliente` 8088 · `mEndereco` 8090 · `mData` 8092
+`mTecnico` 8093 · `mTipo` 8096 · `mRecorrencia` 8097 · `mObs` 8099 · `meData` 8182 · `meTipo` 8189
+`meRecorrencia` 8192 · `meEndereco` 8197 · `meObs` 8198 · `cNome` 8286 · `cEndereco` 8287 · `cContato` 8288
+`gpsLabel` 8761 · `tfNome` 9104 · `tfDesc` 9105 · `tfTec` 9106 · `tfMax` 9107 · `tfNotas` 9109
+`tarefaNota` 9201 · `btnTarefaCheckin` 9212 · `tarefaCamInput` 9225 · `coordMapaBox` 9332
+`equipPanelArea` 9424 · `checklistArea` 9431 · `sigCanvas` 9438 · `pendConcluir` 9442 · `btnConcluir` 9443
+`pubLinkInput` 9958 · `pubZoom` 10208 · `pubZoomImg` 10208
 
 ## Classes CSS (onde são declaradas)
 
-`.logo-img` 70 · `.splash-img` 73 · `.login-logo-wrap` 78 · `.login-logo-img` 79 · `.login-box` 81
-`.login-field` 83 · `.btn-entrar` 89 · `.login-hint` 92 · `.sidebar` 101 · `.sidebar-header` 102
-`.sidebar-logo-img` 103 · `.sidebar-nav` 105 · `.nav-section-label` 106 · `.nav-item` 107 · `.nav-ico` 111
-`.nav-badge` 112 · `.sidebar-footer` 114 · `.sidebar-user` 115 · `.user-avatar` 116 · `.user-meta` 117
-`.btn-sair` 120 · `.main` 128 · `.topbar` 130 · `.topbar-left` 131 · `.btn-hamburger` 132
-`.topbar-title` 133 · `.topbar-sub` 134 · `.topbar-right` 135 · `.topbar-date` 136 · `.view-toggle` 138
-`.content` 142 · `.view` 151 · `.page-head` 156 · `.page-title` 157 · `.page-desc` 158 · `.btn` 160
-`.btn-primary` 161 · `.btn-gold` 163 · `.btn-ghost` 165 · `.btn-danger` 167 · `.btn-sm` 169
-`.stats-grid` 173 · `.stat` 174 · `.stat-label` 180 · `.stat-num` 181 · `.two-col` 184 · `.card` 186
-`.card-pad` 187 · `.card-head` 190 · `.filters` 194 · `.fbtn` 195 · `.os-grid` 199 · `.os-card` 200
-`.os-card-top` 207 · `.os-client` 208 · `.os-addr` 209 · `.badge` 211 · `.b-pendente` 213 · `.b-andamento` 214
-`.b-concluida` 215 · `.b-atrasada` 216 · `.b-revisao` 217 · `.os-meta` 219 · `.os-meta-i` 220 · `.etapas` 223
-`.etapa` 224 · `.etapa-bar` 225 · `.etapa-lbl` 228 · `.empty` 232 · `.tech-row` 237 · `.tech-av` 239
-`.tech-info` 240 · `.tech-nm` 241 · `.tech-st` 242 · `.hist-pessoa` 243 · `.hist-chev` 246
-`.hist-eventos` 248 · `.hist-evento` 249 · `.tech-live` 250 · `.tech-off` 251 · `.fg` 254 · `.frow` 259
-`.overlay` 262 · `.modal` 264 · `.modal-head` 266 · `.modal-body` 268 · `.modal-foot` 273 · `.toast` 276
-`.lightbox` 283 · `.leaflet-container` 289 · `.vrf-placeholder` 292 · `.set-row` 298 · `.set-info` 300
-`.switch` 302 · `.slider` 304 · `.ico` 310 · `.ico-sm` 311 · `.ico-lg` 312 · `.navbar` 315
-`.navbar-logo` 316 · `.navbtn` 318 · `.navbtn-lbl` 323 · `.navbtn-badge` 324 · `.navbar-spacer` 325
-`.navbtn-menu` 326 · `.float-menu-btn` 345 · `.float-menu-options` 351 · `.float-menu-opt` 353
-`.fmo-lbl` 359 · `.float-menu-backdrop` 362 · `.fab` 365 · `.mod-grid` 410 · `.mod-card` 411 · `.chk-item` 424
-`.chk-row` 426 · `.chk-cam` 427 · `.chk-arrow` 428 · `.chk-foto` 430 · `.bemvindo` 434 · `.bv-hero` 435
-`.bv-title` 436 · `.bv-sub` 437 · `.bv-cards` 438 · `.bv-card` 439 · `.bv-card-ico` 441 · `.bv-card-name` 443
-`.bv-card-desc` 444 · `.bv-card-go` 445 · `.bv-links` 448 · `.bv-link` 449 · `.vrf-dash-card` 453
-`.vrf-dash-left` 455 · `.vrf-dash-tag` 456 · `.vrf-dash-nome` 458 · `.vrf-dash-meta` 459 · `.vrf-dash-pct` 460
-`.vrf-dash-go` 461 · `.vrf-rel-resumo` 469 · `.vrf-rel-resumo-info` 471 · `.vrf-rel-resumo-go` 474
-`.vrf-checkin-card` 478 · `.vrf-ci-ico` 480 · `.vrf-ci-info` 482 · `.vrf-checkin-item` 486
-`.vrf-ci-badge` 488 · `.vrf-ci-item-info` 490 · `.vrf-missao-tabs` 495 · `.fbtn-badge` 498
-`.vrf-missao-andar-atual` 499 · `.vrf-mis-grupo` 504 · `.vrf-mis-grupo-head` 505 · `.vrf-fotos-grid` 509
-`.vrf-foto-card` 510 · `.vrf-foto-cap` 513 · `.vrf-foto-prest` 514 · `.vrf-foto-etapa` 516
-`.vrf-foto-fase` 517 · `.vrf-foto-nota` 518 · `.vrf-andar-lista` 526 · `.vrf-andar-lista-card` 527
-`.vrf-al-top` 529 · `.vrf-al-nome` 530 · `.vrf-al-pct` 531 · `.vrf-al-meta` 532 · `.vrf-al-abrir` 535
-`.vrf-section-label` 539 · `.vrf-hero` 540 · `.vrf-hero-label` 542 · `.vrf-hero-pct` 543
-`.vrf-hero-ring` 545 · `.vrf-hero-ring-in` 546 · `.vrf-hero-meta` 548 · `.vrf-floors` 551
-`.vrf-floor-card` 552 · `.vrf-fc-head` 554 · `.vrf-fc-name` 555 · `.vrf-fc-pct` 556 · `.vrf-fc-meta` 557
-`.vrf-bar` 561 · `.vrf-bar-fill` 562 · `.vrf-rel-item` 564 · `.vrf-rel-data` 566 · `.vrf-rel-info` 567
-`.vrf-rel-pct` 569 · `.modal-wide` 572 · `.vrf-andar-prog` 573 · `.vrf-fase` 574 · `.vrf-fase-head` 575
-`.vrf-fase-pct` 576 · `.vrf-fase-etapas` 577 · `.vrf-etapa` 578 · `.vrf-etapa-row` 580 · `.vrf-etapa-chk` 581
-`.vrf-etapa-lbl` 583 · `.vrf-etapa-fotos` 584 · `.vrf-etapa-nota` 586 · `.vrf-etapa-gallery` 587
-`.vrf-andar-row` 591 · `.vrf-andar-del` 593 · `.vrf-mfase` 597 · `.vrf-mfase-head` 598 · `.vrf-mstep` 599
-`.vrf-mstep-chk` 602 · `.vrf-tec-bar` 606 · `.vrf-tec-bar-top` 607 · `.vrf-tec-pct` 608 · `.vrf-tabs` 610
-`.vrf-tab` 612 · `.vrf-phase` 619 · `.vrf-ph` 620 · `.vrf-ph-num` 621 · `.vrf-ph-name` 622
-`.vrf-ph-count` 623 · `.vrf-steps` 624 · `.vrf-step` 625 · `.vrf-step-box` 628 · `.vrf-step-ck` 629
-`.vrf-step-body` 631 · `.vrf-step-txt` 632 · `.vrf-mdot` 633 · `.vrf-step-note` 634 · `.vrf-step-photos` 636
-`.vrf-step-acts` 638 · `.vrf-act` 639 · `.vrf-act-badge` 642 · `.vrf-step-expand` 645 · `.vrf-step-prompt` 647
-`.vrf-step-ebtns` 649 · `.vrf-ebtn` 650 · `.vrf-mis-card` 656 · `.vrf-mis-hdr` 657 · `.vrf-mis-title` 658
-`.vrf-mis-badge` 660 · `.vrf-mis-desc` 661 · `.vrf-mis-stats` 662 · `.vrf-mis-steps` 663 · `.vrf-mis-step` 664
-`.vrf-mis-chk` 666 · `.vrf-mis-txt` 668 · `.vrf-mis-fase` 669 · `.vrf-envio` 672 · `.btn-block` 673
-`.statusbar-fill` 680 · `.backdrop` 681 · `.sync-btn` 701 · `.diag-status` 709 · `.diag-log` 710
-`.diag-row` 711 · `.diag-dot` 713 · `.diag-hora` 719 · `.diag-msg` 720 · `.diag-empty` 721 · `.pend-box` 723
-`.pend-titulo` 724 · `.pend-lista` 725 · `.pend-resto` 726 · `.diag-tam` 728 · `.diag-tam-nome` 730
-`.diag-tam-kb` 731 · `.diag-barra` 732 · `.sync-alerta` 738 · `.sync-alerta-ico` 742 · `.sync-alerta-txt` 743
-`.sync-alerta-acao` 744 · `.versao-nova` 770 · `.versao-nova-ico` 781 · `.versao-nova-txt` 782
-`.versao-nova-motivo` 787 · `.versao-nova-btn` 792 · `.versao-nova-spin` 796 · `.tf-item` 830 · `.tf-top` 831
-`.tf-nome` 832 · `.tf-status` 833 · `.tf-desc` 837 · `.tf-meta` 838 · `.tf-acts` 841 · `.tf-fotos-grid` 842
-`.tf-foto` 843 · `.tf-foto-x` 845 · `.tf-checkin-hist` 846 · `.tf-checkin-dia` 847 · `.live-dot` 851
-`.live-status` 852 · `.live-status-txt` 853 · `.live-hint` 856 · `.mk-live` 857 · `.avatar-marker` 862
-`.avatar-marker-svg` 863 · `.avatar-marker-tag` 864 · `.avatar-andando` 867 · `.mapa-painel` 871
-`.mapa-painel-head` 872 · `.mapa-painel-acoes` 873 · `.mapa-painel-btn` 874 · `.mapa-painel-body` 876
-`.pub-link-box` 879 · `.foto-ausente` 887 · `.foto-mini` 888 · `.foto-mini-wrap` 889 · `.foto-mini-dica` 890
-`.pub-token-fim` 892 · `.pub-top` 897 · `.pub-top-in` 898 · `.pub-marca` 899 · `.pub-marca-n` 900
-`.pub-marca-s` 901 · `.pub-live` 902 · `.pub-wrap` 904 · `.pub-load` 905 · `.pub-erro` 906 · `.pub-card` 909
-`.pub-sub` 911 · `.pub-pill` 912 · `.pub-info` 915 · `.pub-prog-l` 916 · `.pub-prog-bar` 918 · `.pub-fase` 920
-`.pub-fase-h` 921 · `.pub-fase-bar` 924 · `.pub-et` 926 · `.pub-et-top` 929 · `.pub-et-mk` 930
-`.pub-et-lbl` 933 · `.pub-et-nota` 934 · `.pub-et-img` 935 · `.pub-et-mais` 936 · `.pub-nota-corte` 937
-`.pub-foot` 938 · `.pub-zoom` 939 · `.tour-backdrop` 944 · `.tour-spot` 945 · `.tour-card` 946
-`.tour-dots` 949 · `.tour-dot` 950 · `.tour-foot` 952 · `.tour-foot-right` 953 · `.tour-skip` 954
-`.tour-back` 956 · `.tour-next` 958 · `.btn-tour` 960
+`.logo-img` 62 · `.splash-img` 65 · `.login-logo-wrap` 70 · `.login-logo-img` 71 · `.login-box` 73
+`.login-field` 75 · `.btn-entrar` 81 · `.login-hint` 84 · `.sidebar` 93 · `.sidebar-header` 94
+`.sidebar-logo-img` 95 · `.sidebar-nav` 97 · `.nav-section-label` 98 · `.nav-item` 99 · `.nav-ico` 103
+`.nav-badge` 104 · `.sidebar-footer` 106 · `.sidebar-user` 107 · `.user-avatar` 108 · `.user-meta` 109
+`.btn-sair` 112 · `.main` 117 · `.topbar` 119 · `.topbar-left` 120 · `.btn-hamburger` 121
+`.topbar-title` 122 · `.topbar-sub` 123 · `.topbar-right` 124 · `.topbar-date` 125 · `.view-toggle` 127
+`.content` 131 · `.view` 140 · `.page-head` 145 · `.page-title` 146 · `.page-desc` 147 · `.btn` 149
+`.btn-primary` 150 · `.btn-gold` 152 · `.btn-ghost` 154 · `.btn-danger` 156 · `.btn-sm` 158
+`.stats-grid` 162 · `.stat` 163 · `.stat-label` 169 · `.stat-num` 170 · `.two-col` 173 · `.card` 175
+`.card-pad` 176 · `.card-head` 178 · `.filters` 182 · `.fbtn` 183 · `.os-grid` 187 · `.os-card` 188
+`.os-card-top` 195 · `.os-client` 196 · `.os-addr` 197 · `.badge` 199 · `.b-pendente` 201 · `.b-andamento` 202
+`.b-concluida` 203 · `.b-atrasada` 204 · `.b-revisao` 205 · `.os-meta` 207 · `.os-meta-i` 208 · `.etapas` 211
+`.etapa` 212 · `.etapa-bar` 213 · `.etapa-lbl` 216 · `.empty` 220 · `.tech-row` 225 · `.tech-av` 227
+`.tech-info` 228 · `.tech-nm` 229 · `.tech-st` 230 · `.hist-pessoa` 231 · `.hist-chev` 234
+`.hist-eventos` 236 · `.hist-evento` 237 · `.tech-live` 238 · `.tech-off` 239 · `.fg` 242 · `.frow` 247
+`.overlay` 250 · `.modal` 252 · `.modal-head` 254 · `.modal-body` 256 · `.modal-foot` 258 · `.toast` 261
+`.lightbox` 268 · `.leaflet-container` 274 · `.vrf-placeholder` 277 · `.set-row` 283 · `.set-info` 285
+`.switch` 287 · `.slider` 289 · `.ico` 295 · `.ico-sm` 296 · `.ico-lg` 297 · `.navbar` 300
+`.navbar-logo` 301 · `.navbtn` 303 · `.navbtn-lbl` 308 · `.navbtn-badge` 309 · `.navbar-spacer` 310
+`.navbtn-menu` 311 · `.float-menu-btn` 330 · `.float-menu-options` 336 · `.float-menu-opt` 338
+`.fmo-lbl` 344 · `.float-menu-backdrop` 347 · `.fab` 350 · `.mod-grid` 394 · `.mod-card` 395 · `.chk-item` 408
+`.chk-row` 410 · `.chk-cam` 411 · `.chk-arrow` 412 · `.chk-foto` 414 · `.bemvindo` 418 · `.bv-hero` 419
+`.bv-title` 420 · `.bv-sub` 421 · `.bv-cards` 422 · `.bv-card` 423 · `.bv-card-ico` 425 · `.bv-card-name` 427
+`.bv-card-desc` 428 · `.bv-card-go` 429 · `.bv-links` 432 · `.bv-link` 433 · `.vrf-dash-card` 437
+`.vrf-dash-left` 439 · `.vrf-dash-tag` 440 · `.vrf-dash-nome` 442 · `.vrf-dash-meta` 443 · `.vrf-dash-pct` 444
+`.vrf-dash-go` 445 · `.vrf-rel-resumo` 453 · `.vrf-rel-resumo-info` 455 · `.vrf-rel-resumo-go` 458
+`.vrf-checkin-card` 462 · `.vrf-ci-ico` 464 · `.vrf-ci-info` 466 · `.vrf-checkin-item` 470
+`.vrf-ci-badge` 472 · `.vrf-ci-item-info` 474 · `.vrf-missao-tabs` 479 · `.fbtn-badge` 482
+`.vrf-missao-andar-atual` 483 · `.vrf-mis-grupo` 488 · `.vrf-mis-grupo-head` 489 · `.vrf-fotos-grid` 493
+`.vrf-foto-card` 494 · `.vrf-foto-cap` 497 · `.vrf-foto-prest` 498 · `.vrf-foto-etapa` 500
+`.vrf-foto-fase` 501 · `.vrf-foto-nota` 502 · `.vrf-andar-lista` 510 · `.vrf-andar-lista-card` 511
+`.vrf-al-top` 513 · `.vrf-al-nome` 514 · `.vrf-al-pct` 515 · `.vrf-al-meta` 516 · `.vrf-al-abrir` 519
+`.vrf-section-label` 523 · `.vrf-hero` 524 · `.vrf-hero-label` 526 · `.vrf-hero-pct` 527
+`.vrf-hero-ring` 529 · `.vrf-hero-ring-in` 530 · `.vrf-hero-meta` 532 · `.vrf-floors` 535
+`.vrf-floor-card` 536 · `.vrf-fc-head` 538 · `.vrf-fc-name` 539 · `.vrf-fc-pct` 540 · `.vrf-fc-meta` 541
+`.vrf-bar` 545 · `.vrf-bar-fill` 546 · `.vrf-rel-item` 548 · `.vrf-rel-data` 550 · `.vrf-rel-info` 551
+`.vrf-rel-pct` 553 · `.modal-wide` 556 · `.vrf-andar-prog` 557 · `.vrf-fase` 558 · `.vrf-fase-head` 559
+`.vrf-fase-pct` 560 · `.vrf-fase-etapas` 561 · `.vrf-etapa` 562 · `.vrf-etapa-row` 564 · `.vrf-etapa-chk` 565
+`.vrf-etapa-lbl` 567 · `.vrf-etapa-fotos` 568 · `.vrf-etapa-nota` 570 · `.vrf-etapa-gallery` 571
+`.vrf-andar-row` 575 · `.vrf-andar-del` 577 · `.vrf-mfase` 581 · `.vrf-mfase-head` 582 · `.vrf-mstep` 583
+`.vrf-mstep-chk` 586 · `.vrf-tec-bar` 590 · `.vrf-tec-bar-top` 591 · `.vrf-tec-pct` 592 · `.vrf-tabs` 594
+`.vrf-tab` 596 · `.vrf-phase` 603 · `.vrf-ph` 604 · `.vrf-ph-num` 605 · `.vrf-ph-name` 606
+`.vrf-ph-count` 607 · `.vrf-steps` 608 · `.vrf-step` 609 · `.vrf-step-box` 612 · `.vrf-step-ck` 613
+`.vrf-step-body` 615 · `.vrf-step-txt` 616 · `.vrf-mdot` 617 · `.vrf-step-note` 618 · `.vrf-step-photos` 620
+`.vrf-step-acts` 622 · `.vrf-act` 623 · `.vrf-act-badge` 626 · `.vrf-step-expand` 629 · `.vrf-step-prompt` 631
+`.vrf-step-ebtns` 633 · `.vrf-ebtn` 634 · `.vrf-mis-card` 640 · `.vrf-mis-hdr` 641 · `.vrf-mis-title` 642
+`.vrf-mis-badge` 644 · `.vrf-mis-desc` 645 · `.vrf-mis-stats` 646 · `.vrf-mis-steps` 647 · `.vrf-mis-step` 648
+`.vrf-mis-chk` 650 · `.vrf-mis-txt` 652 · `.vrf-mis-fase` 653 · `.vrf-envio` 656 · `.btn-block` 657
+`.statusbar-fill` 664 · `.backdrop` 665 · `.sync-btn` 685 · `.diag-status` 693 · `.diag-log` 694
+`.diag-row` 695 · `.diag-dot` 697 · `.diag-hora` 703 · `.diag-msg` 704 · `.diag-empty` 705 · `.pend-box` 707
+`.pend-titulo` 708 · `.pend-lista` 709 · `.pend-resto` 710 · `.diag-tam` 712 · `.diag-tam-nome` 714
+`.diag-tam-kb` 715 · `.diag-barra` 716 · `.sync-alerta` 721 · `.sync-alerta-ico` 725 · `.sync-alerta-txt` 726
+`.sync-alerta-acao` 727 · `.versao-nova` 731 · `.versao-nova-ico` 738 · `.versao-nova-txt` 739
+`.versao-nova-motivo` 742 · `.versao-nova-btn` 745 · `.versao-nova-spin` 749 · `.tf-item` 777 · `.tf-top` 778
+`.tf-nome` 779 · `.tf-status` 780 · `.tf-desc` 784 · `.tf-meta` 785 · `.tf-acts` 788 · `.tf-fotos-grid` 789
+`.tf-foto` 790 · `.tf-foto-x` 792 · `.tf-checkin-hist` 793 · `.tf-checkin-dia` 794 · `.live-dot` 798
+`.live-status` 799 · `.live-status-txt` 800 · `.live-hint` 803 · `.mk-live` 804 · `.avatar-marker` 809
+`.avatar-marker-svg` 810 · `.avatar-marker-tag` 811 · `.avatar-andando` 814 · `.mapa-painel` 817
+`.mapa-painel-head` 818 · `.mapa-painel-acoes` 819 · `.mapa-painel-btn` 820 · `.mapa-painel-body` 822
+`.pub-link-box` 825 · `.foto-ausente` 828 · `.foto-mini` 829 · `.foto-mini-wrap` 830 · `.foto-mini-dica` 831
+`.pub-token-fim` 833 · `.pub-top` 838 · `.pub-top-in` 839 · `.pub-marca` 840 · `.pub-marca-n` 841
+`.pub-marca-s` 842 · `.pub-live` 843 · `.pub-wrap` 845 · `.pub-load` 846 · `.pub-erro` 847 · `.pub-card` 850
+`.pub-sub` 852 · `.pub-pill` 853 · `.pub-info` 856 · `.pub-prog-l` 857 · `.pub-prog-bar` 859 · `.pub-fase` 861
+`.pub-fase-h` 862 · `.pub-fase-bar` 865 · `.pub-et` 867 · `.pub-et-top` 870 · `.pub-et-mk` 871
+`.pub-et-lbl` 874 · `.pub-et-nota` 875 · `.pub-et-img` 876 · `.pub-et-mais` 877 · `.pub-nota-corte` 878
+`.pub-foot` 879 · `.pub-zoom` 880 · `.tour-backdrop` 885 · `.tour-spot` 886 · `.tour-card` 887
+`.tour-dots` 890 · `.tour-dot` 891 · `.tour-foot` 893 · `.tour-foot-right` 894 · `.tour-skip` 895
+`.tour-back` 897 · `.tour-next` 899 · `.btn-tour` 901
