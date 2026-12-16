@@ -240,6 +240,13 @@
   .tech-info{flex:1;}
   .tech-nm{font-size:14px;font-weight:600;color:var(--gray-800);}
   .tech-st{font-size:12px;color:var(--gray-400);margin-top:1px;}
+  .hist-pessoa{border-bottom:1px solid var(--gray-100);}
+  .hist-pessoa summary{cursor:pointer;list-style:none;border-bottom:none;}
+  .hist-pessoa summary::-webkit-details-marker{display:none;}
+  .hist-chev{color:var(--gray-400);display:flex;transition:transform .2s;}
+  .hist-pessoa[open] .hist-chev{transform:rotate(90deg);}
+  .hist-eventos{padding:0 0 10px 52px;}
+  .hist-evento{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray-500);padding:5px 0;}
   .tech-live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-bg);}
   .tech-off{width:8px;height:8px;border-radius:50%;background:var(--gray-300);}
 
@@ -6604,13 +6611,30 @@ function renderHistoricoLocalizacao(){
   }
   const diaSemana=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'short'});}catch(e){console.error('[historico-localizacao] data inválida',e.code,e.message);return '';}};
   const ordenado=[...localizacaoHistorico].sort((a,b)=>((b.data||'')+(b.hora||'')).localeCompare((a.data||'')+(a.hora||'')));
-  return ordenado.slice(0,40).map(h=>{
-    const tipoLbl=h.tipo==='ao_vivo'?'🔴 Iniciou GPS ao vivo':'📍 Check-in';
-    return `<div class="tech-row">
-      <div class="tech-info"><div class="tech-nm">${escapeHtml(h.prestador||'')}</div><div class="tech-st">${tipoLbl} · ${fmtDate(h.data)} (${diaSemana(h.data)}) · ${escapeHtml(h.hora||'')}</div></div>
-    </div>`;
+  // uma caixinha por pessoa (pedido de 15/12/2026; item A do O-QUE-FALTA, parte de exibição):
+  // a lista corrida cortada em 40 deixava o histórico de uma pessoa específica inalcançável
+  const porPessoa=new Map();
+  ordenado.forEach(h=>{const p=h.prestador||'Sem nome';if(!porPessoa.has(p))porPessoa.set(p,[]);porPessoa.get(p).push(h);});
+  const LIMITE=60; // shortcut: mostra os 60 mais recentes por pessoa; paginar se alguém passar disso com frequência
+  return [...porPessoa].map(([p,evs])=>{
+    const ult=evs[0];
+    const ini=p.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const linhas=evs.slice(0,LIMITE).map(h=>`<div class="hist-evento">${svgIco(h.tipo==='ao_vivo'?'gps':'pin','ico-sm')}
+      <span>${h.tipo==='ao_vivo'?'Iniciou GPS ao vivo':'Check-in'} · ${fmtDate(h.data)} (${diaSemana(h.data)}) · ${escapeHtml(h.hora||'')}</span></div>`).join('');
+    const resto=evs.length>LIMITE?`<div class="hist-evento" style="color:var(--gray-400)">Mostrando os ${LIMITE} mais recentes de ${evs.length}.</div>`:'';
+    return `<details class="hist-pessoa" data-p="${escapeHtml(p)}"${_histLocAbertos.has(p)?' open':''}>
+      <summary class="tech-row" onclick="_histLocToggle(this.parentNode)"><div class="tech-av">${escapeHtml(ini)}</div>
+        <div class="tech-info"><div class="tech-nm">${escapeHtml(p)}</div><div class="tech-st">${evs.length} registro${evs.length!==1?'s':''} · último ${fmtDate(ult.data)} às ${escapeHtml(ult.hora||'')}</div></div>
+        <span class="hist-chev">${svgIco('arrow-right','ico-sm')}</span></summary>
+      <div class="hist-eventos">${linhas}${resto}</div>
+    </details>`;
   }).join('');
 }
+/* o mapa se redesenha a cada sync de mappo_localizacao_historico: sem isto a caixinha aberta
+   fecharia sozinha no meio da leitura. No click do summary (antes de o <details> trocar de
+   estado), não no ontoggle: o toggle chega numa tarefa depois, e um redesenho no meio perdia o toque */
+const _histLocAbertos=new Set();
+function _histLocToggle(el){const p=el.dataset.p;if(!el.open)_histLocAbertos.add(p);else _histLocAbertos.delete(p);}
 
 /* ═══════════ SPLITS ═══════════ */
 function renderSplits(){
