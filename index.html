@@ -235,6 +235,15 @@
   .hist-pessoa[open] .hist-chev{transform:rotate(90deg);}
   .hist-eventos{padding:0 0 10px 52px;}
   .hist-evento{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray-500);padding:5px 0;}
+  .hist-evento>span:first-of-type{flex:1;min-width:0;}
+  .hist-evento-btn{width:100%;min-height:44px;background:none;border:0;font-family:inherit;text-align:left;cursor:pointer;}
+  .hist-evento-btn:hover{color:var(--petrol);}
+  .hist-ver{display:flex;align-items:center;gap:4px;margin-top:2px;color:var(--petrol);font-weight:600;}
+  .hist-semlocal{display:block;margin-top:2px;color:var(--gray-400);font-style:italic;}
+  .mapa-checkin{position:absolute;left:12px;right:12px;bottom:12px;z-index:900;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:var(--white);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.28);padding:10px 12px;font-size:13px;}
+  .mapa-checkin>span{flex:1 1 180px;min-width:0;line-height:1.45;overflow-wrap:anywhere;}
+  .mapa-checkin>span svg{vertical-align:-3px;margin-right:4px;}
+  .mk-checkin{background:var(--petrol);color:#fff;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3);border:2px solid #fff;display:inline-flex;align-items:center;gap:4px;}
   .tech-live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-bg);}
   .tech-off{width:8px;height:8px;border-radius:50%;background:var(--gray-300);}
 
@@ -2730,9 +2739,11 @@ function _semVazios(o){
 function _meuCorpoPosicao(){
   const nome=(session&&session.nome)||null;
   if(!nome)return {};
+  const ck=_obj(localStorage.getItem('mappo_checkin_locais'))[nome];
   return _semVazios({
     pos:_obj(localStorage.getItem('mappo_locations'))[nome],
     live:_obj(localStorage.getItem('mappo_live'))[nome],
+    checkins:_ehObjeto(ck)&&Object.keys(ck).length?ck:null,
   });
 }
 
@@ -2791,15 +2802,23 @@ function _agendarEnvioDaMinhaPosicao(){
   const meu=_meuCorpoPosicao();
   if(!Object.keys(meu).length)return false;
   const d=_posicoesPorUid[meuUid]||{};
-  const noDoc=_semVazios({pos:d.pos,live:d.live});
-  if(JSON.stringify(meu)===JSON.stringify(noDoc))return false;
+  const {checkins:_ck,...meuPosLive}=meu;
+  // check-ins: o documento é união podada, então compara o que o merge daria (o meu pedaço sozinho nunca bate e regravava sem parar)
+  if(JSON.stringify(meuPosLive)===JSON.stringify(_semVazios({pos:d.pos,live:d.live}))
+     &&JSON.stringify(_mergePosicaoDoc(d,meu).checkins)===JSON.stringify(d.checkins))return false;
   setTimeout(()=>{if(fbReady)_doPush('mappo_live');},400);
   return true;
 }
 
 /* Chegou (ou mudou) o documento de UMA pessoa. */
 function _aplicarPosicaoDeUid(uid,jsonStr){
+  const ckAntes=JSON.stringify((_posicoesPorUid[uid]||{}).checkins||null);
   _guardarPosicaoDeUid(uid,jsonStr);
+  // local de check-in novo chegou: a linha do histórico ganha o "Ver no mapa" (só quando muda: o ao vivo regrava o documento a cada 5 s)
+  if(ckAntes!==JSON.stringify((_posicoesPorUid[uid]||{}).checkins||null)&&currentView==='mapa'){
+    const el=document.querySelector('#mapaCardHistorico .card-pad');
+    if(el)el.innerHTML=renderHistoricoLocalizacao();
+  }
   return _remontarPosicoes();
 }
 
@@ -2870,7 +2889,7 @@ async function _pushMinhaPosicao(key){
   try{
     const ref=fbDB.collection('workspaces').doc(WORKSPACE).collection('live').doc(session.uid);
     // a mesma transação de merge do resto do app: dois aparelhos MEUS não se sobrescrevem
-    const mergedStr=await _gravarMesclado(ref,rj=>JSON.stringify(_mergeMapa(rj?_obj(rj):{},meu)));
+    const mergedStr=await _gravarMesclado(ref,rj=>JSON.stringify(_mergePosicaoDoc(rj?_obj(rj):{},meu)));
     /* A nuvem pode ter trazido coisa do MEU outro aparelho junto: aplica aqui também, como todos os outros pushers fazem (ver _doPushAgora). */
     /* Aviso PREVENTIVO de tamanho medindo o que o servidor de fato GUARDOU (mergedStr), não o corpo pré-merge: o documento na nuvem é a união com o que já estava lá… */
     if(typeof mergedStr==='string'){
@@ -2882,8 +2901,7 @@ async function _pushMinhaPosicao(key){
       }else if(_chavesQuaseCheias['mappo_posicoes']!==undefined){
         delete _chavesQuaseCheias['mappo_posicoes'];
       }
-      _guardarPosicaoDeUid(session.uid,mergedStr);
-      _remontarPosicoes();
+      _aplicarPosicaoDeUid(session.uid,mergedStr); // e redesenha o histórico: o meu check-in ganha o "Ver no mapa" já
     }
     ['mappo_locations','mappo_live'].forEach(k=>{
       delete _localTouch[k];
@@ -4178,16 +4196,57 @@ let vrfCheckins=JSON.parse(localStorage.getItem('mappo_vrf_checkins')||'[]'); //
 /* ── HISTÓRICO DE LOCALIZAÇÃO (Story 10) ── */
 let localizacaoHistorico=JSON.parse(localStorage.getItem('mappo_localizacao_historico')||'[]'); // [{prestador,data,hora,tipo:'fixo'|'ao_vivo'}]
 function registrarHistoricoLocalizacao(tipo){
-  if(!session||!session.nome)return;
+  if(!session||!session.nome)return null;
   const agora=new Date();
-  localizacaoHistorico.push({
+  const ev={
     prestador:session.nome,
     data:agora.toISOString().split('T')[0],
     // segundo incluído (não só HH:MM): dois eventos 'fixo' do mesmo técnico no mesmo minuto (ex.: check-in de tarefa + check-in de OS quase juntos) não podem colidir…
     hora:agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),
     tipo
-  });
+  };
+  localizacaoHistorico.push(ev);
   localStorage.setItem('mappo_localizacao_historico',JSON.stringify(localizacaoHistorico));
+  return ev;
+}
+/* A2: o LOCAL do check-in não vai no histórico compartilhado (qualquer membro grava lá e forjaria o local de um colega): vai no documento live/{uid}, que só o dono grava. */
+function _chaveCheckin(ev){return ev.data+'|'+ev.hora+'|'+ev.tipo;}
+function _guardarMeuLocalDeCheckin(ev,pos){
+  const c=pos&&pos.coords;
+  if(!ev||!c||!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude))return;
+  const r5=x=>Math.round(x*1e5)/1e5; // 5 casas ≈ 1 m: o GPS não é mais preciso que isso e o documento cresce menos
+  const todos=_obj(localStorage.getItem('mappo_checkin_locais')); // {nome:{chave:{lat,lng,acc}}}: por nome, como mappo_locations, para não misturar contas no aparelho
+  todos[session.nome]=_podarCheckins({...(_ehObjeto(todos[session.nome])?todos[session.nome]:{}),
+    [_chaveCheckin(ev)]:{lat:r5(c.latitude),lng:r5(c.longitude),acc:Math.round(c.accuracy||0)}});
+  try{localStorage.setItem('mappo_checkin_locais',JSON.stringify(todos));}
+  catch(e){fbLog('Não guardei o local do check-in neste aparelho: '+(e.code||e.name)+' '+e.message,'erro');} // o check-in em si continua
+}
+const CHECKINS_MAX=50; // live/{uid} é regravado a cada 5 s no ao vivo e todo membro o baixa: 50 locais ≈ 3,5 KB
+function _ehObjeto(v){return !!v&&typeof v==='object'&&!Array.isArray(v);}
+/* Os CHECKINS_MAX mais recentes por chave (data|hora|tipo): todo aparelho poda igual, então convergem em vez de regravar. */
+function _podarCheckins(ck){
+  const out={};
+  Object.keys(ck).sort().slice(-CHECKINS_MAX).forEach(k=>{out[k]=ck[k];});
+  return out;
+}
+/* Junta o documento de posição da nuvem com o deste aparelho: pos/live pelo mais novo; check-ins por UNIÃO podada (outro aparelho meu pode ter os dele). */
+function _mergePosicaoDoc(nuvem,meu){
+  const out=_mergeMapa(nuvem,meu);
+  const ckN=(nuvem||{}).checkins;
+  if(ckN!=null&&!_ehObjeto(ckN)){out.checkins=ckN;return out;} // formato que esta versão não conhece fica como está
+  const ck=_podarCheckins({...(ckN||{}),...(_ehObjeto((meu||{}).checkins)?meu.checkins:{})});
+  if(Object.keys(ck).length)out.checkins=ck;else delete out.checkins;
+  return out;
+}
+/* Onde foi o check-in h: só vale o que está no documento do DONO do nome (uid cadastrado), nunca o que vier no histórico. */
+function _localDoEvento(h){
+  const chave=_chaveCheckin(h);
+  for(const uid of Object.keys(_posicoesPorUid)){
+    if(_nomeDoUid(uid)!==h.prestador)continue;
+    const l=((_posicoesPorUid[uid]||{}).checkins||{})[chave];
+    if(l&&_localValido(l))return l;
+  }
+  return null;
 }
 let tarefas=JSON.parse(localStorage.getItem('mappo_tarefas')||'[]'); // tarefas adicionais personalizadas
 function saveTarefas(){localStorage.setItem('mappo_tarefas',JSON.stringify(tarefas));}
@@ -4848,7 +4907,7 @@ function nav(view){
   if(view==='vrf'&&navbarContexto!=='vrf'&&session&&session.perfil==='gestor'&&ramoTemVRF())view='vrf-obras';
   currentView=view;
   // navegação nova pro mapa: começa com o painel de info fechado (recolhido/aberto de uma sessão anterior não deve "vazar" pra uma entrada nova na tela -- ver…
-  if(view==='mapa'){mapaPainelAberto=null;mapaPainelColapsado=false;}
+  if(view==='mapa'){mapaPainelAberto=null;mapaPainelColapsado=false;_checkinNoMapa=null;}
   // troca a barra conforme o contexto (VRF do gestor tem barra própria)
   ajustarNavbarContexto(view);
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===view||(n.dataset.view==='vrf'&&view.startsWith('vrf-'))));
@@ -4902,7 +4961,7 @@ function toast(msg,type){
   t.textContent=msg;t.className='toast show'+(type?' t-'+type:'');
   setTimeout(()=>t.classList.remove('show'),3200);
 }
-function fmtDate(d){if(!d)return'';const[y,m,dd]=d.split('-');return`${dd}/${m}/${y}`;}
+function fmtDate(d){if(!d)return'';const[y,m,dd]=String(d).split('-');return`${dd}/${m}/${y}`;}
 function fmtMoeda(v){return(v==null||isNaN(v))?'—':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
 /* Parse de valor monetário digitado à mão (Story 8, code review). */
 function _parseMoeda(raw){
@@ -5426,9 +5485,10 @@ function renderMapa(){
   ${!online?`<div style="background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:18px;font-size:13.5px;color:#2c5282;line-height:1.55">
     <strong>Como funciona:</strong> quando o técnico faz o check-in, o ponto dele aparece aqui. Se ele tocar em <strong>"Ativar GPS ao vivo"</strong> no app dele, você acompanha a movimentação em tempo real (atualiza a cada 5s, por até 10h após o check-in), com o caminho percorrido desenhado no mapa.
   </div>`:''}
-  <div class="card" style="position:relative">
+  <div class="card" style="position:relative;z-index:0">
     <div id="mapaBox"></div>
     <div id="mapaPainelInfo" class="mapa-painel" style="display:none"></div>
+    <div id="mapaCheckinAviso" class="mapa-checkin" style="display:none"></div>
   </div>
   <div class="card" id="mapaCardEquipe" style="margin-top:20px">
     <div class="card-head"><h3>Equipe</h3></div>
@@ -5454,12 +5514,18 @@ function renderHistoricoLocalizacao(){
   return [...porPessoa].map(([p,evs])=>{
     const ult=evs[0];
     const ini=p.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-    const linhas=evs.slice(0,LIMITE).map(h=>`<div class="hist-evento">${svgIco(h.tipo==='ao_vivo'?'gps':'pin','ico-sm')}
-      <span>${h.tipo==='ao_vivo'?'Iniciou GPS ao vivo':'Check-in'} · ${fmtDate(h.data)} (${diaSemana(h.data)}) · ${escapeHtml(h.hora||'')}</span></div>`).join('');
+    const linhas=evs.slice(0,LIMITE).map(h=>{
+      const txt=extra=>`${svgIco(h.tipo==='ao_vivo'?'gps':'pin','ico-sm')}
+      <span>${h.tipo==='ao_vivo'?'Iniciou GPS ao vivo':'Check-in'} · ${escapeHtml(fmtDate(h.data))} (${escapeHtml(diaSemana(h.data))}) · ${escapeHtml(h.hora||'')}${extra}</span>`;
+      const loc=_localDoEvento(h);
+      if(!loc)return `<div class="hist-evento">${txt('<span class="hist-semlocal">local não registrado</span>')}</div>`;
+      const quando=fmtDate(h.data)+' '+String(h.hora||'').slice(0,5);
+      return `<button type="button" class="hist-evento hist-evento-btn" data-p="${escapeHtml(p)}" data-tipo="${h.tipo==='ao_vivo'?'ao_vivo':'fixo'}" data-lat="${loc.lat}" data-lng="${loc.lng}" data-acc="${_accValida(loc.acc)}" data-quando="${escapeHtml(quando)}" onclick="verCheckinNoMapa(this)">${txt(`<span class="hist-ver">Ver no mapa ${svgIco('arrow-right','ico-sm')}</span>`)}</button>`;
+    }).join('');
     const resto=evs.length>LIMITE?`<div class="hist-evento" style="color:var(--gray-400)">Mostrando os ${LIMITE} mais recentes de ${evs.length}.</div>`:'';
     return `<details class="hist-pessoa" data-p="${escapeHtml(p)}"${_histLocAbertos.has(p)?' open':''}>
       <summary class="tech-row" onclick="_histLocToggle(this.parentNode)"><div class="tech-av">${escapeHtml(ini)}</div>
-        <div class="tech-info"><div class="tech-nm">${escapeHtml(p)}</div><div class="tech-st">${evs.length} registro${evs.length!==1?'s':''} · último ${fmtDate(ult.data)} às ${escapeHtml(ult.hora||'')}</div></div>
+        <div class="tech-info"><div class="tech-nm">${escapeHtml(p)}</div><div class="tech-st">${evs.length} registro${evs.length!==1?'s':''} · último ${escapeHtml(fmtDate(ult.data))} às ${escapeHtml(ult.hora||'')}</div></div>
         <span class="hist-chev">${svgIco('arrow-right','ico-sm')}</span></summary>
       <div class="hist-eventos">${linhas}${resto}</div>
     </details>`;
@@ -5468,6 +5534,57 @@ function renderHistoricoLocalizacao(){
 /* o mapa se redesenha a cada sync de mappo_localizacao_historico: sem isto a caixinha aberta fecharia sozinha no meio da leitura. */
 const _histLocAbertos=new Set();
 function _histLocToggle(el){const p=el.dataset.p;if(!el.open)_histLocAbertos.add(p);else _histLocAbertos.delete(p);}
+
+/* A2: tocar num check-in do histórico mostra no mapa onde ele foi feito. Só evento gravado com local (desde 16/12/2026); o local vem da nuvem, então só número dentro do globo vale. */
+function _localValido(h){ // 0,0 é o que alguns GPS devolvem quando falham
+  return typeof h.lat==='number'&&typeof h.lng==='number'&&Math.abs(h.lat)<=90&&Math.abs(h.lng)<=180&&!(h.lat===0&&h.lng===0);
+}
+function _accValida(a){const n=Math.round(Number(a));return n>0&&n<=50000?n:0;} // fora disso: precisão desconhecida
+let _checkinNoMapa=null; // {nome,tipo,lat,lng,acc,quando} sobrevive ao redesenho do mapa por sync; zera ao entrar no mapa
+let _checkinCamadas=[];
+function verCheckinNoMapa(el){
+  const d=el.dataset;
+  _checkinNoMapa={nome:d.p,tipo:d.tipo,lat:Number(d.lat),lng:Number(d.lng),acc:_accValida(d.acc),quando:d.quando};
+  _mostrarCheckinNoMapa();
+  // o pé do mapa (onde fica o aviso) para acima do FAB e da barra de baixo no celular; no computador, acima do fim da tela
+  const box=document.getElementById('mapaBox'),fab=document.getElementById('fabNovo');
+  if(box){
+    const fundo=fab&&getComputedStyle(fab).display!=='none'?fab.getBoundingClientRect().top-8:window.innerHeight-8; // offsetParent de position:fixed é sempre null
+    window.scrollBy({top:box.getBoundingClientRect().bottom-fundo,behavior:'smooth'});
+  }
+}
+function _mostrarCheckinNoMapa(){
+  if(mapaInstance)_checkinCamadas.forEach(l=>mapaInstance.removeLayer(l));
+  _checkinCamadas=[];
+  const av=document.getElementById('mapaCheckinAviso');
+  const c=_checkinNoMapa;
+  if(!c){if(av)av.style.display='none';return;}
+  const rotulo=c.tipo==='ao_vivo'?'início do GPS ao vivo':'check-in';
+  if(av){
+    av.innerHTML=`<span>${svgIco('pin','ico-sm')} <strong>${escapeHtml(c.nome)}</strong> · ${rotulo} ${escapeHtml(c.quando)}${c.acc?` · precisão ~${c.acc} m`:''}</span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="voltarMapaAoVivo()">Voltar ao ao vivo</button>`;
+    av.style.display='';
+  }
+  if(!mapaInstance)return; // initMapa mostra de novo quando o mapa existir
+  const m=mapaInstance,ll=[c.lat,c.lng];
+  // círculo da precisão: GPS fraco (centenas de metros) não pode parecer um ponto exato
+  if(c.acc>0)_checkinCamadas.push(L.circle(ll,{radius:c.acc,color:'#145a60',weight:1,fillOpacity:.12}).addTo(m));
+  const primeiro=String(c.nome).split(' ')[0]; // como os outros marcadores: nome longo empurrava o pino para fora do ponto
+  const av2=_avatarMarkerHtml(primeiro,avatarDoTecnico(c.nome),false,rotulo);
+  const ico=av2?L.divIcon({html:av2,className:'',iconSize:[72,66],iconAnchor:[36,60]})
+    :L.divIcon({html:`<div class="mk-checkin">${svgIco('pin','ico-sm')} ${escapeHtml(primeiro)} · ${rotulo}</div>`,className:'',iconSize:[150,26],iconAnchor:[75,26]});
+  _checkinCamadas.push(L.marker(ll,{icon:ico,zIndexOffset:1000}).addTo(m));
+  m._fezFit=true; // a equipe chegando no sync não pode tirar o mapa deste ponto
+  const z=!c.acc||c.acc<=100?17:c.acc<=500?15:c.acc<=2000?13:11; // o círculo inteiro cabe na tela
+  // o Leaflet ignora setView no meio de uma animação de zoom: espera ela acabar
+  if(m._animatingZoom)m.once('zoomend',()=>{if(_checkinNoMapa===c&&mapaInstance===m)m.setView(ll,z);});
+  else m.setView(ll,z);
+}
+function voltarMapaAoVivo(){
+  _checkinNoMapa=null;
+  _mostrarCheckinNoMapa();
+  if(mapaInstance){mapaInstance.setView([-17.302,-48.283],11);mapaInstance._fezFit=false;atualizarMarcadores();}
+}
 
 /* ═══════════ SPLITS ═══════════ */
 function renderSplits(){
@@ -8648,8 +8765,10 @@ function initMapa(){
   box.innerHTML='';
   mapaInstance=L.map('mapaBox').setView([-17.302,-48.283],11); // Pires do Rio, GO como centro
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(mapaInstance);
+  if(_checkinNoMapa)mapaInstance._fezFit=true; // check-in aberto: nada de enquadrar a equipe (a animação engoliria o setView dele)
   atualizarMarcadores();
-  setTimeout(()=>mapaInstance.invalidateSize(),200);
+  _mostrarCheckinNoMapa();
+  setTimeout(()=>{if(mapaInstance)mapaInstance.invalidateSize();},200); // sair do mapa antes de 200 ms zera o mapaInstance
 }
 
 function atualizarMarcadores(){
@@ -9017,10 +9136,11 @@ function retomarLiveSePreciso(){
 
 /* tipoHistorico ('fixo'|'ao_vivo'), quando informado, registra UMA entrada no histórico de localização (Story 10) -- só nos pontos de entrada de evento discreto… */
 function salvarPosicao(pos,tipoHistorico){
+  // o local do check-in é gravado ANTES de mappo_locations: é a mudança dela que dispara o envio do live/{uid}, e o local vai junto
+  if(tipoHistorico)_guardarMeuLocalDeCheckin(registrarHistoricoLocalizacao(tipoHistorico),pos);
   const locs=JSON.parse(localStorage.getItem('mappo_locations')||'{}');
   locs[session.nome]={lat:pos.coords.latitude,lng:pos.coords.longitude,acc:Math.round(pos.coords.accuracy||0),ts:Date.now()};
   localStorage.setItem('mappo_locations',JSON.stringify(locs));
-  if(tipoHistorico)registrarHistoricoLocalizacao(tipoHistorico);
 }
 function msgErroGPS(err){
   const msgs={

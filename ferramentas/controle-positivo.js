@@ -15,7 +15,8 @@ const raiz = path.resolve(__dirname, '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mappo-controle-'));
 try {
   // o app inteiro (index.html, sw.js, regras, ícones) como estava na versão pedida
-  execSync(`git archive ${versao} | tar -x -C "${dir}"`, { cwd: raiz, stdio: ['ignore', 'ignore', 'inherit'] });
+  // o tar roda DENTRO da pasta, sem receber caminho: no Windows ele lia "\6..." do caminho como escape
+  execSync(`git -C "${raiz}" archive ${versao} | tar -x`, { cwd: dir, stdio: ['ignore', 'ignore', 'inherit'] });
   const r = spawnSync(process.execPath, [suite], { cwd: raiz, env: { ...process.env, MAPPO_RAIZ: dir }, encoding: 'utf8' });
   const saida = (r.stdout || '') + (r.stderr || '');
   const reprovou = r.status !== 0 || !/TODOS OS CHECKS .*PASSARAM/.test(saida);
