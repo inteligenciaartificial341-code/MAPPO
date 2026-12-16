@@ -564,7 +564,7 @@
   .vrf-rel-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--gray-100);}
   .vrf-rel-item:last-child{border-bottom:none;}
   .vrf-rel-data{font-size:13px;font-weight:700;color:var(--gold-dark);min-width:70px;}
-  .vrf-rel-info{flex:1;font-size:13px;display:flex;flex-direction:column;}
+  .vrf-rel-info{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;display:flex;flex-direction:column;}
   .vrf-rel-info span{font-size:12px;color:var(--gray-400);font-style:italic;}
   .vrf-rel-pct{font-size:14px;font-weight:700;}
 
@@ -3993,14 +3993,21 @@ async function _doPushAgora(key){
    minuto com a mesma obs (em branco, o caso comum) colidiam e uma sumia no merge. Pros
    dois consumidores anteriores (checkins/relatórios) item.valor é sempre undefined ->
    contribui '' pro id, idêntico ao comportamento de antes. */
+// 'tipo' entra no id pra não perder entrada quando duas listas diferentes de eventos no
+// mesmo minuto colidiriam (ex.: check-in e início de GPS ao vivo em mappo_localizacao_historico) --
+// itens de outras APPEND_LISTS não têm campo 'tipo', então isto não muda o id deles.
+function _idAppend(item){
+  return (item.prestador||'')+'|'+(item.data||'')+'|'+(item.hora||'')+'|'+(item.responsavel||'')+'|'+(item.obs||'')+'|'+(item.valor||'')+'|'+(item.tipo||'');
+}
 function _mergeLista(a,b){
-  const vistos={};const out=[];
+  const pos={};const out=[];
   [...a,...b].forEach(item=>{
-    // 'tipo' entra no id pra não perder entrada quando duas listas diferentes de eventos no
-    // mesmo minuto colidiriam (ex.: check-in e início de GPS ao vivo em mappo_localizacao_historico) --
-    // itens de outras APPEND_LISTS não têm campo 'tipo', então isto não muda o id deles.
-    const id=(item.prestador||'')+'|'+(item.data||'')+'|'+(item.hora||'')+'|'+(item.responsavel||'')+'|'+(item.obs||'')+'|'+(item.valor||'')+'|'+(item.tipo||'');
-    if(!vistos[id]){vistos[id]=true;out.push(item);}
+    const id=_idAppend(item);
+    if(pos[id]===undefined){pos[id]=out.length;out.push(item);}
+    // a marca de exclusão (removida) é UNIÃO: removida em qualquer lado, removida no resultado.
+    // Antes a 1ª cópia vencia, e a nuvem vem primeiro no push e no pull -- a nota financeira
+    // excluída voltava no sync seguinte (achado em 16/12/2026, teste-relatorioapagar.js)
+    else if(item.removida&&!out[pos[id]].removida)out[pos[id]]=item;
   });
   return out;
 }
@@ -5103,7 +5110,7 @@ function vrfObrasPermitidas(){
    subconjunto de obras -- Story 13, Etapa 3: o card de atalho VRF na home do técnico só pode
    reagir/expor dado das obras QUE ELE tem acesso, nunca do workspace inteiro. */
 function vrfTemAtividadeObras(lista){
-  return !!(lista.some(o=>o.nome)||lista.some(o=>vrfProgObra(o)>0)||vrfRelatorios.some(r=>lista.some(o=>o.id===r.obraId)));
+  return !!(lista.some(o=>o.nome)||lista.some(o=>vrfProgObra(o)>0)||vrfRelatoriosAtivos().some(r=>lista.some(o=>o.id===r.obraId)));
 }
 function vrfProgGeralObras(lista){
   if(!lista.length)return 0;
@@ -6256,7 +6263,7 @@ function atualizarBadges(){
 /* atividade VRF existe? (alguma obra nomeada, progresso ou relatórios) -- Story 13, Etapa 2:
    antes assumia "a" obra, agora varre todas. */
 function vrfTemAtividade(){
-  return !!(vrfObras.some(o=>o.nome)||vrfProgGeral()>0||vrfRelatorios.length);
+  return !!(vrfObras.some(o=>o.nome)||vrfProgGeral()>0||vrfRelatoriosAtivos().length);
 }
 /* texto de resumo do card de atalho VRF no dashboard do GESTOR -- Story 13, Etapa 2: 1 obra só
    mantém o texto de sempre (nome + andares); 2+ obras mostra agregado. Etapa 3: fininho sobre
@@ -6301,7 +6308,7 @@ function cardVRFdash(){
   if(!ramoTemVRF())return'';
   if(!vrfTemAtividade())return'';
   const geral=vrfProgGeral();
-  const ultimoRel=vrfRelatorios.length?vrfRelatorios[vrfRelatorios.length-1]:null;
+  const relsAt=vrfRelatoriosAtivos();const ultimoRel=relsAt.length?relsAt[relsAt.length-1]:null;
   const resumo=_vrfResumoDash();
   return `
   <div class="card vrf-dash-card" onclick="nav('vrf')">
@@ -7121,11 +7128,34 @@ function vrfExcluirFoto(andarId,key,idx){
   toast('Foto excluída');
 }
 
+/* Relatórios que valem: sem os apagados. mappo_vrf_relatorios é append-only (APPEND_LISTS) --
+   apagar é MARCAR removida (mesmo mecanismo de removerNotaFinanceira), nunca tirar do array,
+   senão volta no merge seguinte. Todo leitor da lista passa por aqui. */
+function vrfRelatoriosAtivos(){return vrfRelatorios.filter(r=>!r.removida);}
+function vrfRemoverRelatorio(id,idx){
+  if(!session||session.perfil!=='gestor')return; // a marca é irreversível em todo aparelho (união no merge)
+  // a linha clicada (idx) e não o 1º com o mesmo id: relatório antigo não tem hora, e dois do
+  // mesmo dia/responsável/obs têm o mesmo id -- o find() marcava o gêmeo errado (revisor-bordas)
+  const naPos=vrfRelatorios[idx];
+  const r=(naPos&&!naPos.removida&&_idAppend(naPos)===id)?naPos:vrfRelatorios.find(x=>!x.removida&&_idAppend(x)===id);
+  if(!r){toast('Relatório não encontrado','warn');return;}
+  if(!confirm('Apagar o relatório de '+(r.responsavel||'Prestador')+' de '+fmtDate(r.data)+'?'))return;
+  r.removida=true;
+  r.removidaEm=new Date().toISOString();
+  r.removidaPor=(session&&session.nome)||'';
+  localStorage.setItem('mappo_vrf_relatorios',JSON.stringify(vrfRelatorios));
+  renderView(currentView);
+  toast('Relatório apagado','success');
+}
+
 // enviar relatório ao gestor
 function vrfEnviarRelatorio(){
   const nome=(document.getElementById('vrfRespNome').value||'').trim()||'Prestador';
   const obs=(document.getElementById('vrfObs').value||'').trim();
-  const rel={data:new Date().toISOString().split('T')[0],responsavel:nome,obs,pct:vrfProgObra(vrfObraAtual()),obraId:vrfObraAtualId};
+  // hora entra no id do merge (_idAppend): sem ela, 2 relatórios do mesmo dia/responsável/obs
+  // eram o MESMO item e um sumia no sync (achado do revisor-adversarial, 16/12/2026)
+  const agora=new Date();
+  const rel={data:agora.toISOString().split('T')[0],hora:agora.toLocaleTimeString('pt-BR'),responsavel:nome,obs,pct:vrfProgObra(vrfObraAtual()),obraId:vrfObraAtualId};
   vrfRelatorios.push(rel);
   localStorage.setItem('mappo_vrf_relatorios',JSON.stringify(vrfRelatorios));
   toast('Relatório enviado ao gestor!','success');
@@ -7200,10 +7230,10 @@ function renderVRFgestor(){
   <!-- relatórios: resumo com atalho para a aba -->
   <div class="vrf-section-label" style="margin-top:20px">Relatórios Recebidos</div>
   <div class="card vrf-rel-resumo" onclick="nav('vrf-relatorios')">
-    ${vrfRelatorios.length?`
+    ${vrfRelatoriosAtivos().length?`
       <div class="vrf-rel-resumo-info">
-        <strong>${vrfRelatorios.length} relatório${vrfRelatorios.length!==1?'s':''}</strong>
-        <span>Último: ${fmtDate(vrfRelatorios[vrfRelatorios.length-1].data)} · ${escapeHtml(vrfRelatorios[vrfRelatorios.length-1].responsavel||'Prestador')}</span>
+        <strong>${vrfRelatoriosAtivos().length} relatório${vrfRelatoriosAtivos().length!==1?'s':''}</strong>
+        <span>Último: ${fmtDate(vrfRelatoriosAtivos().slice(-1)[0].data)} · ${escapeHtml(vrfRelatoriosAtivos().slice(-1)[0].responsavel||'Prestador')}</span>
       </div>
       <span class="vrf-rel-resumo-go">Ver todos ${svgIco('arrow-right','ico-sm')}</span>`
     :'<p style="font-size:13px;color:var(--gray-400);text-align:center;padding:12px;width:100%">Nenhum relatório recebido ainda.</p>'}
@@ -7331,7 +7361,8 @@ function renderVRFandares(){
 function renderVRFrelatorios(){
   // code review (item 2): sem este filtro, relatórios de TODAS as obras apareciam misturados
   // na tela de qualquer obra selecionada -- mesmo critério de _vrfPertenceObraAtual (item 1).
-  const relatoriosDaObra=vrfRelatorios.filter(r=>_vrfPertenceObraAtual(r.obraId));
+  const relatoriosDaObra=vrfRelatoriosAtivos().filter(r=>_vrfPertenceObraAtual(r.obraId));
+  const gestor=session&&session.perfil==='gestor';
   return `<div class="page-head"><div><div class="page-title">Relatórios VRF</div><div class="page-desc">Envios recebidos do campo</div></div></div>
   <div class="card">
     ${relatoriosDaObra.length?relatoriosDaObra.slice().reverse().map(r=>`
@@ -7339,6 +7370,7 @@ function renderVRFrelatorios(){
         <div class="vrf-rel-data">${fmtDate(r.data)}</div>
         <div class="vrf-rel-info"><strong>${escapeHtml(r.responsavel||'Prestador')}</strong>${r.obs?`<span>${escapeHtml(r.obs)}</span>`:''}</div>
         <div class="vrf-rel-pct" style="color:${vrfCorProg(r.pct||0)}">${r.pct||0}%</div>
+        ${gestor?`<button class="btn btn-ghost btn-sm" style="width:44px;min-width:44px;min-height:44px;margin:-11px 0;padding:0;flex-shrink:0;border-color:transparent;color:var(--gray-400)" title="Apagar relatório" aria-label="Apagar relatório de ${escapeHtml(r.responsavel||'Prestador')} de ${fmtDate(r.data)}" onclick="vrfRemoverRelatorio(${escJsAttr(_idAppend(r))},${vrfRelatorios.indexOf(r)})">${svgIco('trash','ico-sm')}</button>`:''}
       </div>`).join(''):emptyState('ordens','Nenhum relatório ainda','Quando o prestador enviar um relatório do campo, ele aparece aqui com data, responsável e progresso.')}
   </div>`;
 }
