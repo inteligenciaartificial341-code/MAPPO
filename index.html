@@ -6519,7 +6519,7 @@ function renderClientes(){
            detalhe do cliente, porque .os-client e .os-addr são classes do app inteiro. -->
       <div class="os-card-top">
         <div style="min-width:0;overflow-wrap:anywhere"><div class="os-client">${c.fixado?'<span style="margin-right:6px">'+svgIco('alfinete','ico-sm')+'</span>':''}${escapeHtml(c.nome)}</div><div class="os-addr">${svgIco('pin','ico-sm')} ${escapeHtml(c.endereco||'Sem endereço')}</div>${c.contato?`<div class="os-addr" style="margin-top:3px">${svgIco('telefone','ico-sm')} ${escapeHtml(c.contato)}</div>`:''}</div>
-        <button class="btn btn-ghost btn-sm" style="width:44px;min-width:44px;min-height:44px;padding:0;flex-shrink:0;margin-right:28px" title="Ações do cliente" aria-label="Ações do cliente" onclick="event.stopPropagation();menuCliente(${escJsAttr(c.nome)})">${svgIco('tres-pontos','ico-sm')}</button>
+        <button class="btn btn-ghost btn-sm" style="width:44px;min-width:44px;min-height:44px;padding:0;flex-shrink:0;margin-right:28px;border-color:transparent;color:var(--gray-500)" title="Ações do cliente" aria-label="Ações do cliente" onclick="event.stopPropagation();menuCliente(${escJsAttr(c.nome)})">${svgIco('tres-pontos','ico-sm')}</button>
       </div>
       <div class="os-meta">
         <span class="badge b-concluida">${total} visita${total!==1?'s':''}</span>
