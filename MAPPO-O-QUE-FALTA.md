@@ -181,6 +181,37 @@ Dois caminhos, ambos já provados neste app:
 **Recomendação: o caminho 1.** Resolve os dois problemas (a lista gigante e o crescimento sem
 fim) com um mecanismo que já existe e já tem teste.
 
+### A2. Tocar num check-in do histórico abre o mapa no local dele 🟠
+
+**Pedido do proprietário em 16/12/2026**, logo depois das caixinhas por pessoa (`6ec5d8e`):
+*"ao clicar em um check-in que ele fez, o mapa envia direto para o local que ele fez o
+check-in. Porque ele pode ter ficado offline e a gente não consegue verificar de onde ele fez
+se a gente não buscar manualmente. Vai ficar didático: clica num check-in que ele fez, e a
+localização mostra o bonequinho naquele local."*
+
+**O que fazer:** dentro da caixinha da pessoa, cada linha de check-in vira tocável. Tocar
+centraliza o Mapa ao Vivo naquele ponto e mostra o marcador da pessoa lá, com data e hora
+("Paulo Henrique · check-in 20/11/2026 13:37"), e um jeito claro de voltar ao mapa ao vivo.
+
+**Verificado no código em 16/12/2026 — e é isto que define o trabalho:** o evento do histórico
+**não guarda a posição**. `registrarHistoricoLocalizacao()` grava só `{prestador,data,hora,tipo}`;
+a latitude/longitude existe no momento (`salvarPosicao(pos,tipo)` recebe `pos`) mas vai só para
+`mappo_locations`, que guarda **a última** posição de cada um (e é caminho morto desde `d23f1d7`).
+Então:
+- **Check-in antigo não tem como ser mostrado no mapa** — o dado nunca foi gravado. A linha
+  antiga fica sem o toque (ou diz "local não registrado"), sem inventar posição.
+- **A partir da entrega**, o evento passa a gravar `lat`, `lng` e `acc` (precisão em metros),
+  como o check-in do VRF já faz (`vrfSalvarCheckin`). Campo novo não muda o id do merge
+  (`_idAppend` não usa lat/lng), então não duplica nem perde nada.
+- **Offline funciona:** a posição é capturada no aparelho na hora do check-in e sobe quando a
+  internet voltar — `mappo_localizacao_historico` é `APPEND_LISTS`, o merge junta sem perder.
+- **Privacidade:** posição de check-in é dado pessoal do técnico; quem vê é o gestor, o mesmo
+  alcance do mapa ao vivo de hoje. Conferir se a regra continua batendo com isso.
+
+**Precisão:** mostrar o círculo de `acc` no mapa — check-in feito com GPS fraco (precisão de
+centenas de metros) não pode parecer um ponto exato.
+
+
 ## O que o proprietário pediu em 12/10/2026 e ainda não saiu 🟠
 
 Ele olhou a tela de Clientes no celular e pediu três coisas. **Saiu uma** — o menu ⋮ com fixar
