@@ -163,9 +163,8 @@ grande essa lista."
 em `.slice(0,40)`. Com 20 técnicos, os 40 mais recentes cobrem menos de dois dias — o histórico
 de qualquer pessoa específica fica inalcançável.
 
-**O que fazer:**
-- Agrupar por `prestador`: uma linha por pessoa, com a contagem de eventos e a data do último.
-- Clicar na pessoa abre os eventos dela (mesmo padrão de sanfona já usado em outras telas).
+**A exibição saiu em `6ec5d8e` (16/12/2026)** — uma caixinha por pessoa, ver `MAPPO-O-QUE-TEM.md`.
+**O que ainda falta:**
 - Botão de excluir o histórico **de uma pessoa** e/ou **anterior a uma data**.
 
 **A pegadinha, e é ela que define o trabalho:** `mappo_localizacao_historico` está em
